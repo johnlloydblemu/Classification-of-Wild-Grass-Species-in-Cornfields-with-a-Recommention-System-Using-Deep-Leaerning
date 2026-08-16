@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="GrassGuard field mark">
+  <rect width="48" height="48" rx="14" fill="#e6ad35"/>
+  <path d="M24 37V18" fill="none" stroke="#163f2d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M23 25C15 25 11 20 11 14c7 0 12 3 13 10" fill="#f6ecd2" stroke="#163f2d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M25 30c8 0 12-5 12-11-7 0-12 3-13 10" fill="#80a95f" stroke="#163f2d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 37h24" stroke="#163f2d" stroke-width="3" stroke-linecap="round"/>
+</svg>

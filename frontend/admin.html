@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c2b20">
+    <meta name="description" content="GrassGuard administration and field activity dashboard.">
+    <title>Admin Field Desk · GrassGuard</title>
+    <link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Roboto+Slab:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/portal.css">
+  </head>
+  <body class="portal-page admin-page">
+    <a class="skip-link" href="#admin-main">Skip to dashboard</a>
+
+    <header class="portal-topbar admin-topbar">
+      <a class="brand" href="/" aria-label="GrassGuard home">
+        <img src="/assets/field-mark.svg" width="42" height="42" alt="">
+        <span><strong>GrassGuard</strong><small>Administration</small></span>
+      </a>
+      <div class="admin-header-actions">
+        <span><i></i> System online</span>
+        <button class="sidebar-menu-button" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false"><i></i> Menu</button>
+        <button id="admin-logout" type="button" data-admin-logout>Sign out</button>
+      </div>
+    </header>
+
+    <main id="admin-main" class="admin-main">
+      <div class="admin-layout">
+        <aside class="admin-sidebar portal-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+          <button class="sidebar-close" type="button" data-sidebar-close aria-label="Close admin menu">×</button>
+          <div class="admin-profile">
+            <div class="admin-profile-photo">
+              <img id="admin-sidebar-avatar" alt="" hidden>
+              <span id="admin-sidebar-mark">AD</span>
+            </div>
+            <div><strong id="admin-name">Administrator</strong><small id="admin-email">Loading account…</small></div>
+          </div>
+
+          <nav aria-label="Admin sections">
+            <a class="is-active" href="#overview" data-admin-nav><span>01</span> Overview</a>
+            <a href="#scan-review" data-admin-nav><span>02</span> Scan data review</a>
+            <a href="#farmers" data-admin-nav><span>03</span> User management</a>
+            <a href="#reports" data-admin-nav><span>04</span> Reports & analytics</a>
+            <a href="#system-config" data-admin-nav><span>05</span> System configuration</a>
+            <a href="#admin-account" data-admin-nav><span>06</span> Admin account</a>
+          </nav>
+          <button class="sidebar-logout" type="button" data-admin-logout>Sign out of admin</button>
+        </aside>
+
+        <div class="admin-content">
+          <section class="admin-heading" id="overview">
+            <div class="admin-heading-copy">
+              <p class="section-kicker">Field operations / live local data</p>
+              <h1>Admin field desk</h1>
+              <p>Monitor farmer adoption, detection activity, and prototype model health without accessing uploaded photos.</p>
+            </div>
+            <div class="admin-heading-tools">
+              <time id="dashboard-date"></time>
+              <span id="last-updated">Waiting for dashboard data</span>
+              <div>
+                <button class="admin-action-button" id="refresh-dashboard" type="button">↻ Refresh</button>
+                <a class="admin-action-button is-primary" href="/api/admin/scans/export" download>Export CSV</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-stats" aria-label="Summary statistics">
+            <article><span>Registered farmers</span><strong id="stat-users">—</strong><small>Optional accounts</small></article>
+            <article><span>Total scans</span><strong id="stat-scans">—</strong><small>Guest + signed-in</small></article>
+            <article><span>Scans today</span><strong id="stat-today">—</strong><small>Local date record</small></article>
+            <article class="guest-stat"><span>Guest scans</span><strong id="stat-guests">—</strong><small>No account attached</small></article>
+          </section>
+
+          <div class="admin-dashboard-grid">
+            <section class="admin-panel species-panel" id="species" aria-labelledby="species-title">
+              <div class="panel-heading">
+                <div><p class="section-kicker">Detection mix</p><h2 id="species-title">Species activity</h2></div>
+                <span>ALL TIME</span>
+              </div>
+              <div class="species-bars" id="species-bars"></div>
+              <div class="admin-empty" id="species-empty" hidden>No scans recorded yet.</div>
+            </section>
+
+            <aside class="admin-panel model-panel">
+              <p class="section-kicker">Model state</p>
+              <div class="model-status-row"><div class="model-orbit" aria-hidden="true"><span>MOCK</span></div><span class="status-chip">Available</span></div>
+              <h2>Frontend testing mode</h2>
+              <p>The CNN has not been connected. Current scans return the configured Goosegrass sample for interface testing.</p>
+              <dl>
+                <div><dt>Endpoint</dt><dd>/api/detect</dd></div>
+                <div><dt>Confidence</dt><dd>92%</dd></div>
+                <div><dt>Photo storage</dt><dd>Disabled</dd></div>
+              </dl>
+            </aside>
+          </div>
+
+          <section class="admin-panel recent-panel" id="recent" aria-labelledby="recent-title">
+            <div class="panel-heading admin-record-heading">
+              <div><p class="section-kicker">Audit trail</p><h2 id="recent-title">Scan records</h2></div>
+              <span id="scan-result-count">0 RECORDS</span>
+            </div>
+
+            <div class="admin-table-tools">
+              <label class="admin-search-field">
+                <span>Search records</span>
+                <input id="scan-search" type="search" placeholder="Farmer, weed, or scan ID" autocomplete="off">
+              </label>
+              <label class="admin-filter-field">
+                <span>Species</span>
+                <select id="species-filter"><option value="">All species</option></select>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Scan</th><th scope="col">Farmer</th><th scope="col">Detection</th><th scope="col">Confidence</th><th scope="col">Time</th></tr></thead>
+                <tbody id="recent-table"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="recent-empty" hidden>No scan records match this view.</div>
+            <div class="admin-pagination" id="scan-pagination">
+              <span id="scan-page-label">Page 1 of 1</span>
+              <div><button id="scan-previous" type="button">← Previous</button><button id="scan-next" type="button">Next →</button></div>
+            </div>
+          </section>
+
+          <section class="admin-panel farmer-panel" id="farmers" aria-labelledby="farmers-title">
+            <div class="panel-heading admin-record-heading">
+              <div><p class="section-kicker">Account directory</p><h2 id="farmers-title">Registered farmers</h2></div>
+              <span id="farmer-result-count">0 ACCOUNTS</span>
+            </div>
+
+            <div class="admin-table-tools is-single">
+              <label class="admin-search-field">
+                <span>Search accounts</span>
+                <input id="farmer-search" type="search" placeholder="Name or email address" autocomplete="off">
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Farmer</th><th scope="col">Joined</th><th scope="col">Scans</th><th scope="col">Last activity</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                <tbody id="farmers-table"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="farmers-empty" hidden>No farmer accounts match this search.</div>
+          </section>
+
+          <section class="admin-account-section" id="admin-account" aria-labelledby="admin-account-title">
+            <div class="admin-account-heading">
+              <div><p class="section-kicker">Administrator management</p><h2 id="admin-account-title">Admin account</h2></div>
+              <p>Update the identity and security details used for this administrator account.</p>
+            </div>
+
+            <div class="admin-account-grid">
+              <form class="admin-panel admin-profile-form" id="admin-profile-form" enctype="multipart/form-data">
+                <div class="settings-card-heading"><span>01</span><div><h3>Profile information</h3><p>Shown inside the protected admin workspace.</p></div></div>
+
+                <div class="profile-photo-editor">
+                  <div class="profile-photo-preview">
+                    <img id="admin-avatar-preview" alt="Admin profile preview" hidden>
+                    <span id="admin-avatar-mark">AD</span>
+                  </div>
+                  <div>
+                    <strong>Profile photo</strong>
+                    <p>JPG, PNG, or WebP. Maximum file size: 2 MB.</p>
+                    <div class="profile-photo-actions">
+                      <label for="admin-avatar-input">Choose photo</label>
+                      <input id="admin-avatar-input" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                      <button id="remove-admin-avatar" type="button">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-fields">
+                  <label><span>Full name</span><input id="admin-profile-name" name="full_name" type="text" minlength="2" maxlength="80" autocomplete="name" required></label>
+                  <label><span>Email address</span><input id="admin-profile-email" name="email" type="email" maxlength="160" autocomplete="email" required></label>
+                </div>
+                <p class="settings-message" id="profile-form-message" role="status" hidden></p>
+                <button class="settings-submit" id="save-admin-profile" type="submit">Save profile changes</button>
+              </form>
+
+              <form class="admin-panel admin-password-form" id="admin-password-form">
+                <div class="settings-card-heading"><span>02</span><div><h3>Account security</h3><p>Confirm the current password before setting a new one.</p></div></div>
+                <div class="settings-fields">
+                  <label><span>Current password</span><input id="admin-current-password" type="password" autocomplete="current-password" required></label>
+                  <label><span>New password</span><input id="admin-new-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                  <label><span>Confirm new password</span><input id="admin-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                </div>
+                <div class="password-guidance"><span>SECURITY NOTE</span><p>Use at least 8 characters and avoid passwords reused on another account.</p></div>
+                <p class="settings-message" id="password-form-message" role="status" hidden></p>
+                <button class="settings-submit" id="save-admin-password" type="submit">Update password</button>
+              </form>
+            </div>
+          </section>
+
+          <p class="admin-error" id="admin-error" role="alert" hidden></p>
+          <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </main>
+
+    <button class="sidebar-scrim" type="button" data-sidebar-close aria-label="Close admin menu"></button>
+    <script src="/js/portal-sidebar.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+  </body>
+</html>

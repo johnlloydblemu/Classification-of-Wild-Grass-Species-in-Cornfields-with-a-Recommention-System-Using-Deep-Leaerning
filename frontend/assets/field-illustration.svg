@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="title desc">
+  <title id="title">Farmer inspecting a cornfield with a phone</title>
+  <desc id="desc">A flat earth-toned illustration of a Filipino farmer beside tall corn plants, holding a phone over wild grass.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7efd9"/>
+      <stop offset="1" stop-color="#dce9ce"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" x2="1">
+      <stop offset="0" stop-color="#75945d"/>
+      <stop offset="1" stop-color="#426b4d"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="680" rx="34" fill="url(#sky)"/>
+  <circle cx="731" cy="112" r="57" fill="#e7ad39" opacity=".9"/>
+  <path d="M0 383c130-88 263-110 398-38 122 65 229 50 327-5 66-37 124-31 175-7v347H0Z" fill="url(#hill)"/>
+  <path d="M0 480c173-39 313-27 421 36 147 86 310 48 479-15v179H0Z" fill="#284f3a"/>
+  <g opacity=".55" fill="none" stroke="#f6e5b5" stroke-width="4">
+    <path d="M49 572c143-40 263-29 360 33"/>
+    <path d="M488 604c138 35 263 25 376-28"/>
+  </g>
+  <g stroke="#173f2e" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(78 202)">
+      <path d="M44 319V75M143 319V48M242 319V85" stroke-width="10"/>
+      <g fill="#7fa65d" stroke-width="5">
+        <path d="M42 148C8 128 0 100 5 72c35 3 52 28 44 69Z"/>
+        <path d="M49 214c41-8 63-33 66-68-38-1-63 21-70 60Z"/>
+        <path d="M139 127c-33-22-40-52-32-82 36 7 51 34 39 72Z"/>
+        <path d="M145 199c39-10 61-37 61-72-39 2-61 25-65 64Z"/>
+        <path d="M238 158c-33-22-39-51-31-80 36 7 50 34 39 71Z"/>
+        <path d="M246 225c39-10 60-36 61-71-38 1-60 25-65 63Z"/>
+      </g>
+      <g fill="#e4aa35" stroke-width="4">
+        <path d="M26 111c0-37 11-60 20-60 11 0 20 24 19 60Z"/>
+        <path d="M124 94c0-37 11-60 21-60s19 24 18 60Z"/>
+        <path d="M224 120c0-36 11-59 20-59 11 0 20 23 19 59Z"/>
+      </g>
+    </g>
+    <g transform="translate(596 173)">
+      <path d="M83 101c-21 6-41-9-45-31-5-25 10-47 34-51 24-5 44 11 48 35 4 22-8 40-28 47" fill="#bd754b" stroke-width="6"/>
+      <path d="M31 55c8-42 58-67 96-31 13 12 16 27 16 43-29-18-65-22-109-8Z" fill="#e0a63a" stroke-width="6"/>
+      <path d="M18 57c32-7 73-6 129 13" fill="none" stroke-width="10"/>
+      <path d="M55 96c7 9 17 14 28 14" fill="none" stroke-width="4"/>
+      <path d="M43 111c-42 25-56 87-43 160l19 114h113l18-108c15-89-6-149-60-170Z" fill="#f0dfb9" stroke-width="7"/>
+      <path d="M35 130c30 29 61 29 91 0" fill="none" stroke-width="6"/>
+      <path d="M17 167c-34 53-49 102-47 145" fill="none" stroke="#bd754b" stroke-width="22"/>
+      <path d="M129 164c-4 37-14 72-32 103" fill="none" stroke="#bd754b" stroke-width="22"/>
+      <path d="M-32 307c-3 15 6 28 20 30 14 1 24-9 25-23" fill="#bd754b" stroke-width="5"/>
+      <path d="M94 269c-6 14 0 28 13 33 13 4 26-3 30-16" fill="#bd754b" stroke-width="5"/>
+      <rect x="104" y="217" width="49" height="79" rx="8" fill="#183f2e" stroke-width="5" transform="rotate(12 128 256)"/>
+      <circle cx="128" cy="231" r="4" fill="#e8b64b" stroke="none"/>
+      <path d="m15 383-23 117M116 383l33 117" fill="none" stroke="#263c34" stroke-width="26"/>
+      <path d="M-36 504h47M137 504h47" fill="none" stroke="#e3ad3d" stroke-width="18"/>
+    </g>
+    <g transform="translate(411 483)" fill="none" stroke-width="7">
+      <path d="M47 107C44 63 31 31 8 8M48 107c3-43 17-77 44-99M47 107c-11-35-34-57-70-67M48 107c13-32 37-53 72-62"/>
+      <path d="M5 12c23 2 36 15 39 38M92 9C69 13 56 28 54 51" stroke="#8ead66"/>
+    </g>
+  </g>
+  <g transform="translate(480 69)">
+    <rect width="137" height="44" rx="22" fill="#fff" opacity=".96"/>
+    <circle cx="24" cy="22" r="9" fill="#4d865a"/>
+    <path d="m20 22 3 3 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="43" y="27" fill="#173f2e" font-family="Arial, sans-serif" font-size="16" font-weight="700">Field scan</text>
+  </g>
+</svg>

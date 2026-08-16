@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163f2d">
+    <meta name="description" content="Optional farmer account access for GrassGuard.">
+    <title>Farmer Access · GrassGuard</title>
+    <link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/portal.css">
+  </head>
+  <body class="portal-page auth-page">
+    <a class="skip-link" href="#auth-main">Skip to account access</a>
+    <header class="portal-topbar">
+      <a class="brand" href="/" aria-label="GrassGuard home">
+        <img src="/assets/field-mark.svg" width="42" height="42" alt="">
+        <span><strong>GrassGuard</strong><small>Field detection assistant</small></span>
+      </a>
+      <a class="portal-back" href="/"><span aria-hidden="true">←</span> Back to field scan</a>
+    </header>
+
+    <main id="auth-main" class="auth-shell">
+      <section class="auth-scene" aria-label="Farmer using GrassGuard in a cornfield">
+        <img src="/assets/hero-field-scan.webp" alt="Farmer photographing young wild grass between corn rows" width="1536" height="1024">
+      </section>
+
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <div class="auth-panel-inner">
+          <p class="section-kicker" id="auth-kicker">Farmer access</p>
+          <h1 id="auth-title">Welcome back.</h1>
+          <p class="auth-lede" id="auth-lede">Sign in to the GrassGuard prototype.</p>
+
+          <div class="admin-demo-note" id="admin-demo-note" hidden>
+            <span>Administrator entry</span>
+            <p>Use the administrator credentials configured for this local prototype. The default local credentials are documented in the project README.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account access mode">
+            <button id="login-tab" class="auth-tab is-active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="signup-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <form id="auth-form" class="auth-form" novalidate>
+            <div class="form-field" id="name-field" hidden>
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="full_name" type="text" autocomplete="name" maxlength="80" placeholder="Juan Dela Cruz">
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="farmer@example.com" required>
+            </div>
+            <div class="form-field">
+              <div class="field-label-row"><label for="password">Password</label><span>Minimum 8 characters</span></div>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Enter your password" required>
+                <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="form-field" id="confirm-field" hidden>
+              <label for="confirm-password">Confirm password</label>
+              <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Repeat your password">
+            </div>
+
+            <p class="auth-error" id="auth-error" role="alert" hidden></p>
+            <button class="button button-primary auth-submit" id="auth-submit" type="submit">
+              <span>Sign in</span><b aria-hidden="true">→</b>
+            </button>
+          </form>
+
+          <div class="guest-divider"><span>or</span></div>
+          <a class="guest-access" href="/"><strong>Continue without an account</strong><span>Guest scanning stays available →</span></a>
+          <p class="prototype-security">Local thesis prototype. Use a unique test password, not one from another account.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/auth.js" defer></script>
+  </body>
+</html>
