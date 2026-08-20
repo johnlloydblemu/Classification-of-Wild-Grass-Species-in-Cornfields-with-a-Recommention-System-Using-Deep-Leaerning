@@ -141,8 +141,8 @@ h3 {
 }
 
 .site-header {
-  background: rgba(251, 250, 245, 0.94);
-  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-bottom: none;
   position: relative;
   z-index: 20;
 }
@@ -193,10 +193,14 @@ nav a {
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
 }
 
+nav a.is-active,
 nav a:hover {
-  color: var(--leaf-600);
+  color: var(--forest-950);
+  border-bottom: 2px solid var(--leaf-600);
 }
 
 .button {
@@ -246,10 +250,10 @@ nav a:hover {
 
 .hero {
   background:
-    radial-gradient(circle at 7% 5%, rgba(228, 170, 52, 0.14), transparent 26rem),
-    linear-gradient(180deg, var(--cream-100), var(--cream-200));
+    url('/assets/topo-lines.svg') right center / 72% auto no-repeat,
+    linear-gradient(128deg, #f6edd0 0%, #edf2dc 48%, #cce5c4 100%);
   overflow: hidden;
-  padding: 58px 0 84px;
+  padding: 0 0 60px;
   position: relative;
 }
 
@@ -267,7 +271,7 @@ nav a:hover {
 
 .hero-grid {
   display: grid;
-  gap: 48px;
+  gap: 32px;
   position: relative;
   z-index: 1;
 }
@@ -398,30 +402,20 @@ nav a:hover {
 }
 
 .visual-frame {
-  background: var(--leaf-100);
-  border: 1px solid rgba(25, 74, 53, 0.12);
-  border-radius: 26px 26px 26px 70px;
-  box-shadow: var(--shadow-lg);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(12, 43, 32, 0.12);
   min-height: 340px;
   overflow: hidden;
   position: relative;
 }
 
-.photo-frame > img,
-.illustration-frame > img {
+.photo-frame>img,
+.illustration-frame>img {
   height: 100%;
   inset: 0;
   object-fit: cover;
   position: absolute;
   width: 100%;
-}
-
-.photo-frame::after {
-  background: linear-gradient(180deg, transparent 55%, rgba(12, 43, 32, 0.64));
-  content: "";
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
 }
 
 .photo-credit,
@@ -749,7 +743,7 @@ nav a:hover {
   padding: 15px 8px 5px;
 }
 
-.preview-meta > div {
+.preview-meta>div {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -853,7 +847,7 @@ nav a:hover {
   color: var(--forest-900);
 }
 
-.loading-state > span {
+.loading-state>span {
   color: var(--muted);
   font-size: 0.76rem;
 }
@@ -878,12 +872,19 @@ nav a:hover {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes loading-slide {
-  from { transform: translateX(-105%); }
-  to { transform: translateX(245%); }
+  from {
+    transform: translateX(-105%);
+  }
+
+  to {
+    transform: translateX(245%);
+  }
 }
 
 .how-section,
@@ -904,7 +905,7 @@ nav a:hover {
   margin-bottom: 15px;
 }
 
-.section-intro > p {
+.section-intro>p {
   color: var(--muted);
   font-size: 0.92rem;
   margin-bottom: 0;
@@ -990,7 +991,7 @@ nav a:hover {
   color: var(--corn-400);
 }
 
-.weeds-intro > p {
+.weeds-intro>p {
   color: rgba(255, 255, 255, 0.63);
 }
 
@@ -1030,7 +1031,7 @@ nav a:hover {
   transform: scale(1.035);
 }
 
-.weed-card > div {
+.weed-card>div {
   bottom: 15px;
   left: 15px;
   position: absolute;
@@ -1450,7 +1451,7 @@ nav a:hover {
   padding-top: 17px;
 }
 
-.confidence-note > span {
+.confidence-note>span {
   align-items: center;
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -1564,7 +1565,7 @@ nav a:hover {
   padding: 22px 20px;
 }
 
-.recommendation-grid article + article {
+.recommendation-grid article+article {
   border-top: 1px solid var(--border);
 }
 
@@ -1698,7 +1699,7 @@ nav a:hover {
   }
 
   .hero {
-    padding: 80px 0 112px;
+    padding: 24px 0 100px;
   }
 
   .hero-actions {
@@ -1798,7 +1799,7 @@ nav a:hover {
     padding: 28px;
   }
 
-  .recommendation-grid article + article {
+  .recommendation-grid article+article {
     border-left: 1px solid var(--border);
     border-top: 0;
   }
@@ -1891,6 +1892,7 @@ nav a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -1922,12 +1924,14 @@ nav a:hover {
 }
 
 .signup-access-link {
-  color: var(--muted);
+  color: var(--forest-950);
+  font-weight: 800;
 }
 
 .account-access-link {
-  background: var(--forest-900);
-  color: var(--white);
+  background: var(--white);
+  color: var(--forest-950);
+  box-shadow: 0 4px 14px rgba(12, 43, 32, 0.08);
 }
 
 .account-access-link.is-signed-in::before {
@@ -1952,7 +1956,7 @@ nav a:hover {
   padding: 16px;
 }
 
-.account-nudge > span {
+.account-nudge>span {
   align-items: center;
   background: var(--forest-900);
   border-radius: 50%;
@@ -1975,7 +1979,7 @@ nav a:hover {
   margin: 1px 0 0;
 }
 
-.account-nudge > a {
+.account-nudge>a {
   color: var(--forest-800);
   font-size: 0.75rem;
   font-weight: 900;
@@ -2126,9 +2130,11 @@ nav a:hover {
   #camera-button {
     display: none !important;
   }
+
   .mobile-text {
     display: none;
   }
+
   .desktop-text {
     display: inline;
   }
