@@ -288,3 +288,54 @@ if (editAvatarBtns.length > 0 && avatarInput) {
     }
   });
 }
+
+// Mobile Drawer Logic
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const closeBtn = document.getElementById('close-drawer-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+
+  if (menuBtn && closeBtn && drawer && backdrop) {
+    const toggleDrawer = () => {
+      drawer.classList.toggle('open');
+      backdrop.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    };
+
+    menuBtn.addEventListener('click', toggleDrawer);
+    closeBtn.addEventListener('click', toggleDrawer);
+    backdrop.addEventListener('click', toggleDrawer);
+
+    // Close on link click
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (drawer.classList.contains('open')) {
+          toggleDrawer();
+        }
+      });
+    });
+  }
+});
+
+
+// Mobile sticky buttons logic
+document.addEventListener('DOMContentLoaded', () => {
+  const mobileUploadBtn = document.getElementById('mobile-upload-btn');
+  const mobileCameraBtn = document.getElementById('mobile-camera-btn');
+  const fileInput = document.getElementById('file-input');
+  const cameraInput = document.getElementById('camera-input');
+
+  if (mobileUploadBtn && fileInput) {
+    mobileUploadBtn.addEventListener('click', () => {
+      fileInput.click();
+    });
+  }
+
+  if (mobileCameraBtn && cameraInput) {
+    mobileCameraBtn.addEventListener('click', () => {
+      cameraInput.click();
+    });
+  }
+});
+
