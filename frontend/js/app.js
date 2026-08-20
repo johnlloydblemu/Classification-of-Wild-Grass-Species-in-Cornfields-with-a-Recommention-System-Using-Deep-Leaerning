@@ -32,6 +32,33 @@ if (scanModal) {
   });
 }
 
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.forEach(nav => nav.classList.remove('is-active'));
+    link.classList.add('is-active');
+  });
+});
+
+const profileDropdownBtn = document.getElementById('profile-dropdown-btn');
+const profileDropdownMenu = document.getElementById('profile-dropdown-menu');
+
+if (profileDropdownBtn && profileDropdownMenu) {
+  profileDropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isExpanded = profileDropdownBtn.getAttribute('aria-expanded') === 'true';
+    profileDropdownBtn.setAttribute('aria-expanded', !isExpanded);
+    profileDropdownMenu.classList.toggle('show');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!profileDropdownBtn.contains(e.target) && !profileDropdownMenu.contains(e.target)) {
+      profileDropdownBtn.setAttribute('aria-expanded', 'false');
+      profileDropdownMenu.classList.remove('show');
+    }
+  });
+}
+
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const VALID_TYPES = ["image/jpeg", "image/png", "image/webp"];
 let selectedFile = null;
@@ -208,3 +235,56 @@ form.addEventListener("submit", async (event) => {
     showError(error.message || "Something went wrong. Please try again.");
   }
 });
+
+// --- Avatar Upload Logic (Streamlined) ---
+const editAvatarBtns = document.querySelectorAll('.edit-avatar-btn');
+const avatarInput = document.getElementById('avatar-input');
+
+if (editAvatarBtns.length > 0 && avatarInput) {
+  editAvatarBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent dropdown from closing
+      avatarInput.click();
+    });
+  });
+
+  avatarInput.addEventListener('change', async () => {
+    const file = avatarInput.files[0];
+    if (!file) return;
+
+    if (!VALID_TYPES.includes(file.type)) {
+      alert("Please select a JPG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      alert("Image is too large. Please select a file under 10 MB.");
+      return;
+    }
+
+    // Optional: show a loading state on the avatar itself
+    editAvatarBtns.forEach(btn => {
+      btn.innerHTML = '<i class="spinner" style="width: 16px; height: 16px; border-width: 2px;"></i>';
+      btn.style.pointerEvents = "none";
+    });
+
+    const formData = new FormData();
+    formData.append("avatar", file);
+
+    try {
+      const response = await fetch("/api/auth/profile/avatar", {
+        method: "PUT",
+        body: formData
+      });
+      
+      if (response.ok) {
+        window.location.reload();
+      } else {
+        const data = await response.json();
+        throw new Error(data.error || "Failed to upload avatar.");
+      }
+    } catch (err) {
+      alert(err.message);
+      window.location.reload(); // reload to reset the button state
+    }
+  });
+}

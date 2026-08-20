@@ -1,126 +1,177 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#163f2d">
-    <meta name="description" content="Wild grass detection result and prototype herbicide recommendation.">
-    <title>Detection Results · GrassGuard</title>
-    <link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Roboto+Slab:wght@400;600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styles.css">
-  </head>
-  <body class="results-page">
-    <a class="skip-link" href="#results-main">Skip to results</a>
-    <header class="site-header results-header">
-      <div class="container header-inner">
-        <a class="brand" href="/" aria-label="GrassGuard home">
-          <img src="/assets/field-mark.svg" width="42" height="42" alt="">
-          <span><strong>GrassGuard</strong><small>Field detection assistant</small></span>
-        </a>
-        <div class="header-access">
-          <a class="signup-access-link" href="/signup" data-signup-link>Sign up</a>
-          <a class="account-access-link" href="/signin" data-account-link>Sign in</a>
-        </div>
-      </div>
-    </header>
 
-    <main id="results-main" class="results-main">
-      <div class="container">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163f2d">
+  <meta name="description" content="Wild grass detection result and prototype herbicide recommendation.">
+  <title>Detection Results · GrassGuard</title>
+  <link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Roboto+Slab:wght@400;600;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
 
+<body class="results-page">
+  <a class="skip-link" href="#results-main">Skip to results</a>
+  <header class="site-header results-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="GrassGuard home">
+        <img src="/assets/field-mark.svg" width="42" height="42" alt="">
+        <span><strong>GrassGuard</strong><small>Field detection assistant</small></span>
+      </a>
+      <div class="header-access">
+        <a class="signup-access-link" id="nav-signup" href="/signup" data-signup-link>Sign up</a>
+        <a class="account-access-link" id="nav-signin" href="/signin" data-account-link>Sign in</a>
 
-
-        <div class="results-single-column" id="results-content">
-          <section class="image-result-card" aria-labelledby="summary-title">
-            <div class="detection-summary" style="padding-bottom: 20px;">
-              <div class="summary-title-row">
-                <div><p class="section-kicker">Detection summary</p><h2 id="summary-title">Identified weed</h2></div>
-                <span class="count-pill" id="count-pill">1</span>
+        <div id="user-profile" class="user-profile dropdown" hidden>
+          <button class="profile-dropdown-btn dropdown-toggle" id="profile-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <div class="user-initial">
+              <span id="user-initial-text"></span>
+              <img id="header-avatar-img" src="" alt="" hidden>
+            </div>
+            <span id="header-user-name" class="header-user-name"></span>
+          </button>
+          <div class="dropdown-menu" id="profile-dropdown-menu" role="menu" aria-labelledby="profile-dropdown-btn">
+            <div class="dropdown-header profile-details">
+              <div class="profile-avatar-large">
+                <span id="dropdown-initial"></span>
+                <img id="dropdown-avatar-img" src="" alt="" hidden>
+                <button class="edit-avatar-btn" type="button" aria-label="Edit avatar" title="Edit avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                  </svg>
+                </button>
               </div>
-              <div id="detection-list" class="detection-list"></div>
+              <div class="profile-info">
+                <strong id="dropdown-name" class="dropdown-name"></strong>
+                <span id="dropdown-email" class="dropdown-email"></span>
+                <span id="dropdown-role" class="role-badge"></span>
+              </div>
             </div>
-            <div class="detection-canvas" id="detection-canvas">
-              <img id="result-image" alt="Uploaded field photo with detection overlays">
-              <div id="bbox-layer" aria-hidden="true"></div>
-            </div>
-            <p class="image-caption"><span aria-hidden="true">⌖</span> Bounding boxes use coordinates returned by <code>/api/detect</code>.</p>
-          </section>
-        </div>
-
-        <section class="recommendation-card" aria-labelledby="recommendation-title" style="margin-bottom: 24px;">
-          <div class="recommendation-heading">
-            <div class="recommendation-icon" aria-hidden="true"><span></span></div>
-            <div>
-              <p class="section-kicker">Next step</p>
-              <h2 id="recommendation-title">Herbicide recommendation</h2>
-              <p>Based on the mock Goosegrass detection at early post-emergence.</p>
-            </div>
-            <span class="guidance-badge">Prototype guidance</span>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="nav-signout" type="button" role="menuitem">Sign out</button>
           </div>
-          <div class="recommendation-grid">
-            <article>
-              <span class="recommendation-number">01</span>
-              <div><h3>Herbicide type</h3><p id="herbicide-type"></p></div>
-            </article>
-            <article>
-              <span class="recommendation-number">02</span>
-              <div><h3>Application method</h3><p id="application-method"></p></div>
-            </article>
-            <article class="safety-article">
-              <span class="recommendation-number">!</span>
-              <div><h3>Safety and timing</h3><p id="recommendation-notes"></p></div>
-            </article>
-          </div>
-        </section>
-
-        <div class="results-actions">
-          <a class="button button-primary button-large" href="/">Scan another image <span aria-hidden="true">→</span></a>
-          <p>Your uploaded photo is held only in this browser tab for the prototype flow.</p>
-        </div>
-
-        <aside class="account-nudge" data-account-nudge hidden>
-          <span aria-hidden="true">+</span>
-          <div><strong>Want a scan history?</strong><p>Sign in or create a free prototype account before your next scan.</p></div>
-          <a href="/signin">Sign in</a>
-        </aside>
-
-        <section class="missing-results" id="missing-results" hidden>
-          <div class="upload-icon" aria-hidden="true"><span class="camera-lens"></span></div>
-          <h1>No scan result found</h1>
-          <p>We couldn't detect a target weed in your photo. Try again with these tips:</p>
-          <ul style="list-style: none; padding: 0; display: flex; gap: 16px; justify-content: center; margin-bottom: 24px; color: var(--muted); font-size: 0.9rem;">
-            <li><span aria-hidden="true">☀️</span> Ensure good lighting</li>
-            <li><span aria-hidden="true">🔍</span> Center the grass</li>
-            <li><span aria-hidden="true">📱</span> Avoid blur</li>
-          </ul>
-          <a class="button button-primary" href="/">Go to photo upload</a>
-        </section>
-      </div>
-    </main>
-
-    <footer class="site-footer compact-footer">
-      <div class="container footer-inner">
-        <span>GrassGuard thesis prototype</span>
-        <span class="footer-disclaimer">Confirm all field decisions with the product label and a qualified agricultural professional.</span>
-      </div>
-    </footer>
-
-    <script src="/js/session.js" defer></script>
-    <script src="/js/results.js" defer></script>
-
-    <!-- History Modal -->
-    <div id="history-modal" class="history-modal-overlay">
-      <div class="history-modal" role="dialog" aria-labelledby="history-title" aria-modal="true">
-        <div class="history-modal-header">
-          <h2 id="history-title">Recent Scans</h2>
-          <button type="button" class="history-close-btn" aria-label="Close modal">&times;</button>
-        </div>
-        <div class="history-modal-body" id="history-list">
-          <p class="empty-state">Loading your scan history...</p>
         </div>
       </div>
     </div>
-  </body>
+  </header>
+
+  <main id="results-main" class="results-main">
+    <div class="container">
+
+
+
+      <div class="results-single-column" id="results-content">
+        <section class="image-result-card" aria-labelledby="summary-title">
+          <div class="detection-summary" style="padding-bottom: 20px;">
+            <div class="summary-title-row">
+              <div>
+                <p class="section-kicker">Detection summary</p>
+                <h2 id="summary-title">Identified weed</h2>
+              </div>
+              <span class="count-pill" id="count-pill">1</span>
+            </div>
+            <div id="detection-list" class="detection-list"></div>
+          </div>
+          <div class="detection-canvas" id="detection-canvas">
+            <img id="result-image" alt="Uploaded field photo with detection overlays">
+            <div id="bbox-layer" aria-hidden="true"></div>
+          </div>
+          <p class="image-caption"><span aria-hidden="true">⌖</span> Bounding boxes use coordinates returned by
+            <code>/api/detect</code>.
+          </p>
+        </section>
+      </div>
+
+      <section class="recommendation-card" aria-labelledby="recommendation-title" style="margin-bottom: 24px;">
+        <div class="recommendation-heading">
+          <div class="recommendation-icon" aria-hidden="true"><span></span></div>
+          <div>
+            <p class="section-kicker">Next step</p>
+            <h2 id="recommendation-title">Herbicide recommendation</h2>
+            <p>Based on the mock Goosegrass detection at early post-emergence.</p>
+          </div>
+          <span class="guidance-badge">Prototype guidance</span>
+        </div>
+        <div class="recommendation-grid">
+          <article>
+            <span class="recommendation-number">01</span>
+            <div>
+              <h3>Herbicide type</h3>
+              <p id="herbicide-type"></p>
+            </div>
+          </article>
+          <article>
+            <span class="recommendation-number">02</span>
+            <div>
+              <h3>Application method</h3>
+              <p id="application-method"></p>
+            </div>
+          </article>
+          <article class="safety-article">
+            <span class="recommendation-number">!</span>
+            <div>
+              <h3>Safety and timing</h3>
+              <p id="recommendation-notes"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="results-actions">
+        <a class="button button-primary button-large" href="/">Scan another image <span aria-hidden="true">→</span></a>
+        <p>Your uploaded photo is held only in this browser tab for the prototype flow.</p>
+      </div>
+
+      <aside class="account-nudge" data-account-nudge hidden>
+        <span aria-hidden="true">+</span>
+        <div><strong>Want a scan history?</strong>
+          <p>Sign in or create a free prototype account before your next scan.</p>
+        </div>
+        <a href="/signin">Sign in</a>
+      </aside>
+
+      <section class="missing-results" id="missing-results" hidden>
+        <div class="upload-icon" aria-hidden="true"><span class="camera-lens"></span></div>
+        <h1>No scan result found</h1>
+        <p>We couldn't detect a target weed in your photo. Try again with these tips:</p>
+        <ul
+          style="list-style: none; padding: 0; display: flex; gap: 16px; justify-content: center; margin-bottom: 24px; color: var(--muted); font-size: 0.9rem;">
+          <li><span aria-hidden="true">☀️</span> Ensure good lighting</li>
+          <li><span aria-hidden="true">🔍</span> Center the grass</li>
+          <li><span aria-hidden="true">📱</span> Avoid blur</li>
+        </ul>
+        <a class="button button-primary" href="/">Go to photo upload</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer compact-footer">
+    <div class="container footer-inner">
+      <span>GrassGuard thesis prototype</span>
+      <span class="footer-disclaimer">Confirm all field decisions with the product label and a qualified agricultural
+        professional.</span>
+    </div>
+  </footer>
+
+  <script src="/js/session.js" defer></script>
+  <script src="/js/results.js" defer></script>
+
+  <!-- History Modal -->
+  <div id="history-modal" class="history-modal-overlay">
+    <div class="history-modal" role="dialog" aria-labelledby="history-title" aria-modal="true">
+      <div class="history-modal-header">
+        <h2 id="history-title">Recent Scans</h2>
+        <button type="button" class="history-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="history-modal-body" id="history-list">
+        <p class="empty-state">Loading your scan history...</p>
+  <input type="file" id="avatar-input" accept="image/jpeg, image/png, image/webp" class="visually-hidden">
+</body>
+
 </html>

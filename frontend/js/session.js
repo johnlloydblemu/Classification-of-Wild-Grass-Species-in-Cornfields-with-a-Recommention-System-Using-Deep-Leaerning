@@ -7,7 +7,7 @@
 
     if (state.authenticated && state.user) {
       const firstName = state.user.full_name.trim().split(/\s+/)[0] || "Account";
-      
+
       document.querySelectorAll("[data-signup-link]").forEach((link) => {
         link.href = "#";
         link.textContent = "View History";
@@ -17,16 +17,61 @@
         });
       });
 
-      links.forEach((link) => {
-        link.href = "#";
-        link.textContent = "Sign out (" + firstName + ")";
-        link.classList.add("is-signed-in");
-        link.addEventListener("click", async (e) => {
+      const userProfile = document.getElementById("user-profile");
+      const userInitialText = document.getElementById("user-initial-text");
+      
+      // New detailed dropdown fields
+      const dropdownInitial = document.getElementById("dropdown-initial");
+      const dropdownName = document.getElementById("dropdown-name");
+      const dropdownEmail = document.getElementById("dropdown-email");
+      const dropdownRole = document.getElementById("dropdown-role");
+      const dropdownAvatarImg = document.getElementById("dropdown-avatar-img");
+      const headerAvatarImg = document.getElementById("header-avatar-img");
+      
+      const navSignup = document.getElementById("nav-signup");
+      const navSignin = document.getElementById("nav-signin");
+      const navSignout = document.getElementById("nav-signout");
+
+      if (userProfile && userInitialText && dropdownName) {
+        const initial = firstName.charAt(0).toUpperCase();
+        userInitialText.textContent = initial;
+        if (dropdownInitial) dropdownInitial.textContent = initial;
+        
+        const headerUserName = document.getElementById("header-user-name");
+        if (headerUserName) headerUserName.textContent = firstName;
+        
+        dropdownName.textContent = state.user.full_name || firstName;
+        if (dropdownEmail) dropdownEmail.textContent = state.user.email || "";
+        if (dropdownRole) {
+          dropdownRole.textContent = state.user.role === "admin" ? "Admin" : "User";
+        }
+        
+        if (state.user.has_avatar && state.user.avatar_url) {
+          if (dropdownAvatarImg) {
+            dropdownAvatarImg.src = state.user.avatar_url;
+            dropdownAvatarImg.hidden = false;
+          }
+          if (dropdownInitial) dropdownInitial.hidden = true;
+          
+          if (headerAvatarImg) {
+            headerAvatarImg.src = state.user.avatar_url;
+            headerAvatarImg.hidden = false;
+            userInitialText.hidden = true;
+          }
+        }
+
+        userProfile.hidden = false;
+      }
+
+      if (navSignin) navSignin.hidden = true;
+
+      if (navSignout) {
+        navSignout.addEventListener("click", async (e) => {
           e.preventDefault();
           await fetch("/api/auth/logout", { method: "POST" });
           window.location.reload();
         });
-      });
+      }
     } else {
       document.querySelectorAll("[data-account-nudge]").forEach((element) => {
         element.hidden = false;
@@ -41,7 +86,7 @@ async function openHistoryModal() {
   const modal = document.getElementById("history-modal");
   const list = document.getElementById("history-list");
   if (!modal || !list) return;
-  
+
   modal.classList.add("is-open");
   const closeBtn = modal.querySelector(".history-close-btn");
   if (closeBtn) {
@@ -67,12 +112,12 @@ async function openHistoryModal() {
     }
 
     list.innerHTML = "";
-    
+
     scans.forEach((scan, index) => {
       const idx = String(scans.length - index).padStart(2, "0");
       const date = new Date(scan.created_at + "Z").toLocaleString();
       const confidence = Math.round(scan.confidence * 100) + "%";
-      
+
       const item = document.createElement("div");
       item.className = "history-list-item";
       item.innerHTML = `

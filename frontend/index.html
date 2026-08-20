@@ -35,8 +35,38 @@
         <a href="#target-weeds" class="is-active">Target weeds</a>
       </nav>
       <div class="header-access">
-        <a class="signup-access-link" href="/signup" data-signup-link>Sign up</a>
-        <a class="account-access-link" href="/signin" data-account-link>Sign in</a>
+        <a class="signup-access-link" id="nav-signup" href="/signup" data-signup-link>Sign up</a>
+        <a class="account-access-link" id="nav-signin" href="/signin" data-account-link>Sign in</a>
+
+        <div id="user-profile" class="user-profile dropdown" hidden>
+          <button class="profile-dropdown-btn dropdown-toggle" id="profile-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <div class="user-initial">
+              <span id="user-initial-text"></span>
+              <img id="header-avatar-img" src="" alt="" hidden>
+            </div>
+            <span id="header-user-name" class="header-user-name"></span>
+          </button>
+          <div class="dropdown-menu" id="profile-dropdown-menu" role="menu" aria-labelledby="profile-dropdown-btn">
+            <div class="dropdown-header profile-details">
+              <div class="profile-avatar-large">
+                <span id="dropdown-initial"></span>
+                <img id="dropdown-avatar-img" src="" alt="" hidden>
+                <button class="edit-avatar-btn" type="button" aria-label="Edit avatar" title="Edit avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="profile-info">
+                <strong id="dropdown-name" class="dropdown-name"></strong>
+                <span id="dropdown-email" class="dropdown-email"></span>
+                <span id="dropdown-role" class="role-badge"></span>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="nav-signout" type="button" role="menuitem">Sign out</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -72,75 +102,75 @@
       <div class="scan-card">
         <button class="close-modal-btn" id="close-scan-btn" aria-label="Close modal">✕</button>
         <div class="scan-heading">
-            <span class="step-number">01</span>
-            <div>
-              <p class="section-kicker">New field scan</p>
-              <h2 id="scan-title">Add a clear weed photo</h2>
-              <p>Center the grass, include its leaves and base, and use natural daylight.</p>
-            </div>
-            <span class="prototype-badge">Prototype</span>
+          <span class="step-number">01</span>
+          <div>
+            <p class="section-kicker">New field scan</p>
+            <h2 id="scan-title">Add a clear weed photo</h2>
+            <p>Center the grass, include its leaves and base, and use natural daylight.</p>
           </div>
-
-          <form id="upload-form" enctype="multipart/form-data" novalidate>
-            <input class="visually-hidden" id="camera-input" type="file" name="camera-image" accept="image/*"
-              capture="environment">
-            <input class="visually-hidden" id="file-input" type="file" name="image"
-              accept="image/jpeg,image/png,image/webp">
-
-            <div class="upload-zone" id="upload-zone">
-              <div class="upload-empty" id="upload-empty">
-                <div class="upload-icon" aria-hidden="true">
-                  <span class="camera-lens"></span>
-                  <span class="corn-stem"><i></i><b></b></span>
-                </div>
-                <div>
-                  <h3>Photograph one patch of grass</h3>
-                  <p>JPG, PNG, or WebP · Maximum 10 MB</p>
-                </div>
-                <div class="upload-actions">
-                  <button class="button button-primary" id="camera-button" type="button">
-                    <span aria-hidden="true">●</span> Take a photo
-                  </button>
-                  <button class="button button-secondary" id="browse-button" type="button">
-                    <span aria-hidden="true">↑</span> <span class="mobile-text">Choose from phone</span><span
-                      class="desktop-text">Upload a photo</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="preview-panel" id="preview-panel" hidden>
-                <div class="preview-image-wrap">
-                  <img id="image-preview" alt="Selected cornfield weed preview">
-                  <span class="preview-ready">Ready to analyze</span>
-                </div>
-                <div class="preview-meta">
-                  <div>
-                    <strong id="file-name">Selected image</strong>
-                    <span id="file-details"></span>
-                  </div>
-                  <button class="text-button" id="remove-button" type="button">Remove</button>
-                </div>
-              </div>
-            </div>
-
-            <p class="form-error" id="form-error" role="alert" hidden></p>
-
-            <div class="analyze-row">
-              <p><span aria-hidden="true">☼</span> Tip: avoid blurry photos and strong shadows.</p>
-              <button class="button button-analyze" id="analyze-button" type="submit" disabled>
-                <span class="button-label">Detect weeds</span>
-                <span class="button-arrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-          </form>
-
-          <div class="loading-state" id="loading-state" aria-live="polite" hidden>
-            <div class="spinner" aria-hidden="true"></div>
-            <strong>Analyzing your field photo…</strong>
-            <span>Checking shape, leaves, and growth pattern</span>
-            <div class="loading-track"><i></i></div>
-          </div>
+          <span class="prototype-badge">Prototype</span>
         </div>
+
+        <form id="upload-form" enctype="multipart/form-data" novalidate>
+          <input class="visually-hidden" id="camera-input" type="file" name="camera-image" accept="image/*"
+            capture="environment">
+          <input class="visually-hidden" id="file-input" type="file" name="image"
+            accept="image/jpeg,image/png,image/webp">
+
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-empty" id="upload-empty">
+              <div class="upload-icon" aria-hidden="true">
+                <span class="camera-lens"></span>
+                <span class="corn-stem"><i></i><b></b></span>
+              </div>
+              <div>
+                <h3>Photograph one patch of grass</h3>
+                <p>JPG, PNG, or WebP · Maximum 10 MB</p>
+              </div>
+              <div class="upload-actions">
+                <button class="button button-primary" id="camera-button" type="button">
+                  <span aria-hidden="true">●</span> Take a photo
+                </button>
+                <button class="button button-secondary" id="browse-button" type="button">
+                  <span aria-hidden="true">↑</span> <span class="mobile-text">Choose from phone</span><span
+                    class="desktop-text">Upload a photo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-panel" id="preview-panel" hidden>
+              <div class="preview-image-wrap">
+                <img id="image-preview" alt="Selected cornfield weed preview">
+                <span class="preview-ready">Ready to analyze</span>
+              </div>
+              <div class="preview-meta">
+                <div>
+                  <strong id="file-name">Selected image</strong>
+                  <span id="file-details"></span>
+                </div>
+                <button class="text-button" id="remove-button" type="button">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <div class="analyze-row">
+            <p><span aria-hidden="true">☼</span> Tip: avoid blurry photos and strong shadows.</p>
+            <button class="button button-analyze" id="analyze-button" type="submit" disabled>
+              <span class="button-label">Detect weeds</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="loading-state" id="loading-state" aria-live="polite" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <strong>Analyzing your field photo…</strong>
+          <span>Checking shape, leaves, and growth pattern</span>
+          <div class="loading-track"><i></i></div>
+        </div>
+      </div>
       </div>
     </dialog>
 
@@ -269,8 +299,7 @@
       <div class="history-modal-body" id="history-list">
         <p class="empty-state">Loading your scan history...</p>
       </div>
-    </div>
-  </div>
+  <input type="file" id="avatar-input" accept="image/jpeg, image/png, image/webp" class="visually-hidden">
 </body>
 
 </html>

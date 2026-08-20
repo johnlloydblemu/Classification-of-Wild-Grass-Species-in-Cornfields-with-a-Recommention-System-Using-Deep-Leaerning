@@ -277,6 +277,52 @@ def auth_me():
     return jsonify({"authenticated": True, "user": _public_user(user)})
 
 
+@app.put("/api/auth/profile/avatar")
+def update_user_avatar():
+    user = _current_user()
+    if not user:
+        return jsonify({"error": "You must be signed in."}), 401
+
+    avatar = request.files.get("avatar")
+    remove_avatar = request.form.get("remove_avatar") == "true"
+
+    avatar_data = None
+    avatar_mime = None
+    has_new_avatar = avatar is not None and bool(avatar.filename)
+    if has_new_avatar:
+        avatar_data = avatar.stream.read(MAX_AVATAR_BYTES + 1)
+        if not avatar_data:
+            return jsonify({"error": "The selected profile image is empty."}), 400
+        if len(avatar_data) > MAX_AVATAR_BYTES:
+            return jsonify({"error": "Profile image must be 2 MB or smaller."}), 413
+        avatar_mime = _avatar_mime(avatar_data)
+        if avatar_mime is None:
+            return jsonify({"error": "Use a JPG, PNG, or WebP profile image."}), 415
+
+    with _database_connection() as connection:
+        if has_new_avatar:
+            connection.execute(
+                """
+                UPDATE users
+                SET avatar_data = ?, avatar_mime = ?, avatar_updated_at = ?
+                WHERE id = ?
+                """,
+                (avatar_data, avatar_mime, _utc_now(), user["id"]),
+            )
+        elif remove_avatar:
+            connection.execute(
+                """
+                UPDATE users
+                SET avatar_data = NULL, avatar_mime = NULL, avatar_updated_at = ?
+                WHERE id = ?
+                """,
+                (_utc_now(), user["id"]),
+            )
+            
+    updated = _current_user()
+    return jsonify({"message": "Profile picture updated.", "user": _public_user(updated)})
+
+
 @app.get("/api/users/<int:user_id>/avatar")
 def user_avatar(user_id: int):
     viewer = _current_user()
