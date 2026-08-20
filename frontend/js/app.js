@@ -14,6 +14,24 @@ const analyzeButton = document.querySelector("#analyze-button");
 const formError = document.querySelector("#form-error");
 const loadingState = document.querySelector("#loading-state");
 
+const scanModal = document.querySelector("#scan-modal");
+const startScanBtn = document.querySelector("#start-scan-btn");
+const closeScanBtn = document.querySelector("#close-scan-btn");
+
+if (startScanBtn && scanModal) {
+  startScanBtn.addEventListener("click", () => scanModal.showModal());
+}
+
+if (closeScanBtn && scanModal) {
+  closeScanBtn.addEventListener("click", () => scanModal.close());
+}
+
+if (scanModal) {
+  scanModal.addEventListener("click", (e) => {
+    if (e.target === scanModal) scanModal.close();
+  });
+}
+
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const VALID_TYPES = ["image/jpeg", "image/png", "image/webp"];
 let selectedFile = null;

@@ -49,7 +49,7 @@
           <p class="hero-lede">Take one clear photo to identify common grass weeds and receive practical, early
             post-emergence guidance.</p>
           <div class="hero-actions">
-            <a class="button button-secondary" href="#scan-panel">Start a weed scan</a>
+            <button class="button button-secondary" id="start-scan-btn">Start a weed scan</button>
             <span class="field-note">Works with your phone camera</span>
           </div>
 
@@ -68,10 +68,10 @@
       </div>
     </section>
 
-    <section class="scan-section" id="scan-panel" aria-labelledby="scan-title">
-      <div class="container">
-        <div class="scan-card">
-          <div class="scan-heading">
+    <dialog class="scan-modal" id="scan-modal" aria-labelledby="scan-title">
+      <div class="scan-card">
+        <button class="close-modal-btn" id="close-scan-btn" aria-label="Close modal">✕</button>
+        <div class="scan-heading">
             <span class="step-number">01</span>
             <div>
               <p class="section-kicker">New field scan</p>
@@ -142,7 +142,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </dialog>
 
     <section class="how-section" id="how-it-works" aria-labelledby="how-title">
       <div class="container">

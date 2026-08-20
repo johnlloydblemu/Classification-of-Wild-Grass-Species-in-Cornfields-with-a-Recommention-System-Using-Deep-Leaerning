@@ -31,21 +31,15 @@
       <div class="container">
 
 
-        <section class="results-heading">
-          <div>
-            <span class="result-status"><i aria-hidden="true">✓</i> Analysis complete</span>
-          </div>
-        </section>
 
-
-        <div class="results-layout" id="results-content">
-          <section class="image-result-card" aria-labelledby="image-result-title">
-            <div class="card-label-row">
-              <div>
-              <p class="section-kicker">Uploaded image</p>
-                <h2 id="image-result-title">Detection area</h2>
+        <div class="results-single-column" id="results-content">
+          <section class="image-result-card" aria-labelledby="summary-title">
+            <div class="detection-summary" style="padding-bottom: 20px;">
+              <div class="summary-title-row">
+                <div><p class="section-kicker">Detection summary</p><h2 id="summary-title">Identified weed</h2></div>
+                <span class="count-pill" id="count-pill">1</span>
               </div>
-              <span class="live-key"><i></i> Detected weed</span>
+              <div id="detection-list" class="detection-list"></div>
             </div>
             <div class="detection-canvas" id="detection-canvas">
               <img id="result-image" alt="Uploaded field photo with detection overlays">
@@ -53,21 +47,9 @@
             </div>
             <p class="image-caption"><span aria-hidden="true">⌖</span> Bounding boxes use coordinates returned by <code>/api/detect</code>.</p>
           </section>
-
-          <aside class="detection-summary" aria-labelledby="summary-title">
-            <div class="summary-title-row">
-              <div><p class="section-kicker">Detection summary</p><h2 id="summary-title">Identified weed</h2></div>
-              <span class="count-pill" id="count-pill">1</span>
-            </div>
-            <div id="detection-list" class="detection-list"></div>
-            <div class="confidence-note">
-              <span aria-hidden="true">i</span>
-              <p><strong>About confidence</strong> Higher scores mean the mock model is more certain. Always inspect the highlighted plant.</p>
-            </div>
-          </aside>
         </div>
 
-        <section class="recommendation-card" aria-labelledby="recommendation-title" style="margin-top: 24px; margin-bottom: 24px;">
+        <section class="recommendation-card" aria-labelledby="recommendation-title" style="margin-bottom: 24px;">
           <div class="recommendation-heading">
             <div class="recommendation-icon" aria-hidden="true"><span></span></div>
             <div>
