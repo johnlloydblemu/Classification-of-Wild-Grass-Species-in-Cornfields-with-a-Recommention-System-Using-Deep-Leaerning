@@ -97,9 +97,9 @@ if (!storedResult?.api || !storedResult?.imageDataUrl) {
   detections.forEach(renderDetectionCard);
 
   const count = detections.length;
-  document.querySelector("#detection-count").textContent = count === 1 ? "one grass weed" : `${count} grass weeds`;
+  // Detection count title was removed from UI
   document.querySelector("#count-pill").textContent = String(count);
-  document.querySelector("#scan-id").textContent = `FIELD-${String(Date.now()).slice(-4)}`;
+  // Scan ID was removed from UI
   document.querySelector("#herbicide-type").textContent = recommendation.herbicide_type || "No recommendation returned.";
   document.querySelector("#application-method").textContent = recommendation.application_method || "No application method returned.";
   document.querySelector("#recommendation-notes").textContent = recommendation.notes || "Always follow the registered product label.";

@@ -29,45 +29,14 @@
 
     <main id="results-main" class="results-main">
       <div class="container">
-        <a class="back-link" href="/"><span aria-hidden="true">←</span> New field scan</a>
 
-        <section class="results-heading" aria-labelledby="results-title">
+
+        <section class="results-heading">
           <div>
             <span class="result-status"><i aria-hidden="true">✓</i> Analysis complete</span>
-            <h1 id="results-title">We found <span id="detection-count">one grass weed</span></h1>
-            <p>Review the highlighted area and confidence before using the prototype guidance.</p>
-          </div>
-          <div class="result-meta">
-            <span>Scan ID</span>
-            <strong id="scan-id">FIELD-0000</strong>
           </div>
         </section>
 
-        <section class="recommendation-card" aria-labelledby="recommendation-title" style="margin-bottom: 24px;">
-          <div class="recommendation-heading">
-            <div class="recommendation-icon" aria-hidden="true"><span></span></div>
-            <div>
-              <p class="section-kicker">Next step</p>
-              <h2 id="recommendation-title">Herbicide recommendation</h2>
-              <p>Based on the mock Goosegrass detection at early post-emergence.</p>
-            </div>
-            <span class="guidance-badge">Prototype guidance</span>
-          </div>
-          <div class="recommendation-grid">
-            <article>
-              <span class="recommendation-number">01</span>
-              <div><h3>Herbicide type</h3><p id="herbicide-type"></p></div>
-            </article>
-            <article>
-              <span class="recommendation-number">02</span>
-              <div><h3>Application method</h3><p id="application-method"></p></div>
-            </article>
-            <article class="safety-article">
-              <span class="recommendation-number">!</span>
-              <div><h3>Safety and timing</h3><p id="recommendation-notes"></p></div>
-            </article>
-          </div>
-        </section>
 
         <div class="results-layout" id="results-content">
           <section class="image-result-card" aria-labelledby="image-result-title">
@@ -97,6 +66,32 @@
             </div>
           </aside>
         </div>
+
+        <section class="recommendation-card" aria-labelledby="recommendation-title" style="margin-top: 24px; margin-bottom: 24px;">
+          <div class="recommendation-heading">
+            <div class="recommendation-icon" aria-hidden="true"><span></span></div>
+            <div>
+              <p class="section-kicker">Next step</p>
+              <h2 id="recommendation-title">Herbicide recommendation</h2>
+              <p>Based on the mock Goosegrass detection at early post-emergence.</p>
+            </div>
+            <span class="guidance-badge">Prototype guidance</span>
+          </div>
+          <div class="recommendation-grid">
+            <article>
+              <span class="recommendation-number">01</span>
+              <div><h3>Herbicide type</h3><p id="herbicide-type"></p></div>
+            </article>
+            <article>
+              <span class="recommendation-number">02</span>
+              <div><h3>Application method</h3><p id="application-method"></p></div>
+            </article>
+            <article class="safety-article">
+              <span class="recommendation-number">!</span>
+              <div><h3>Safety and timing</h3><p id="recommendation-notes"></p></div>
+            </article>
+          </div>
+        </section>
 
         <div class="results-actions">
           <a class="button button-primary button-large" href="/">Scan another image <span aria-hidden="true">→</span></a>
