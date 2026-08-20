@@ -2117,3 +2117,19 @@ nav a:hover {
 .history-list-item:last-child {
   border-bottom: none;
 }
+
+.desktop-text {
+  display: none;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  #camera-button {
+    display: none !important;
+  }
+  .mobile-text {
+    display: none;
+  }
+  .desktop-text {
+    display: inline;
+  }
+}
