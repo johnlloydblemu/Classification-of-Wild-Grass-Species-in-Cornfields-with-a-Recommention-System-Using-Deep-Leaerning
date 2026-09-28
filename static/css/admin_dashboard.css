@@ -850,9 +850,7 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
   left: 12px !important;
 }
 
-.farmer-panel td:first-child {
-  padding-left: 56px !important;
-}
+
 
 .table-action-button {
   border-radius: 6px !important;
@@ -887,4 +885,17 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
   color: #6c757d !important;
   border-color: #dee2e6 !important;
 }
+
+.farmer-panel th:last-child,
+.scan-panel th:last-child,
+.recent-panel th:last-child {
+  width: 160px;
+}
+
+.farmer-panel td:last-child,
+.scan-panel td:last-child,
+.recent-panel td:last-child {
+  width: 160px;
+}
+
 

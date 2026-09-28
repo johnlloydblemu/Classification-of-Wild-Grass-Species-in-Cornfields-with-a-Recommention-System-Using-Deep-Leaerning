@@ -452,21 +452,144 @@ def user_scans():
     return jsonify({"scans": [dict(row) for row in rows]})
 
 @app.get("/api/admin/scans")
-def admin_all_scans():
+def admin_scans():
     if _administrator() is None:
         return jsonify({"error": "Administrator access required."}), 403
 
+    page = request.args.get("page", 1, type=int)
+    limit = request.args.get("limit", 8, type=int)
+    search = request.args.get("search", "", type=str).strip().lower()
+    species = request.args.get("species", "", type=str).strip()
+    
+    offset = (page - 1) * limit
+    
     with _database_connection() as connection:
+        where_clauses = []
+        params = []
+        if search:
+            where_clauses.append("(COALESCE(users.full_name, 'Guest farmer') LIKE ? OR COALESCE(users.email, '') LIKE ? OR scans.label LIKE ?)")
+            params.extend([f"%{search}%", f"%{search}%", f"%{search}%"])
+        if species:
+            where_clauses.append("scans.label = ?")
+            params.append(species)
+            
+        where_clause = ""
+        if where_clauses:
+            where_clause = "WHERE " + " AND ".join(where_clauses)
+            
+        if search:
+            total = connection.execute(
+                f"SELECT COUNT(*) FROM scans LEFT JOIN users ON users.id = scans.user_id {where_clause}",
+                params
+            ).fetchone()[0]
+        else:
+            total = connection.execute(
+                f"SELECT COUNT(*) FROM scans {where_clause}",
+                params
+            ).fetchone()[0]
+        
         scans = connection.execute(
-            """
+            f"""
             SELECT scans.id, scans.label, scans.scientific_name, scans.confidence,
                    scans.created_at, COALESCE(users.full_name, 'Guest farmer') AS farmer,
                    COALESCE(users.email, '') AS farmer_email
             FROM scans LEFT JOIN users ON users.id = scans.user_id
+            {where_clause}
             ORDER BY scans.created_at DESC
-            """
+            LIMIT ? OFFSET ?
+            """,
+            params + [limit, offset]
         ).fetchall()
-    return jsonify({"scans": [dict(row) for row in scans]})
+        
+    return jsonify({
+        "scans": [dict(row) for row in scans],
+        "total": total,
+        "page": page,
+        "pages": max(1, (total + limit - 1) // limit)
+    })
+
+@app.get("/api/admin/farmers")
+def admin_farmers():
+    if _administrator() is None:
+        return jsonify({"error": "Administrator access required."}), 403
+
+    page = request.args.get("page", 1, type=int)
+    limit = request.args.get("limit", 8, type=int)
+    search = request.args.get("search", "", type=str).strip().lower()
+    
+    offset = (page - 1) * limit
+    
+    with _database_connection() as connection:
+        where_clause = "WHERE users.role = 'user'"
+        params = []
+        if search:
+            where_clause += " AND (users.full_name LIKE ? OR users.email LIKE ?)"
+            params.extend([f"%{search}%", f"%{search}%"])
+            
+        total = connection.execute(
+            f"SELECT COUNT(*) FROM users {where_clause}",
+            params
+        ).fetchone()[0]
+        
+        farmers = connection.execute(
+            f"""
+            SELECT users.id, users.full_name, users.email, users.created_at,
+                   COUNT(scans.id) AS scan_count, MAX(scans.created_at) AS last_scan
+            FROM users LEFT JOIN scans ON scans.user_id = users.id
+            {where_clause}
+            GROUP BY users.id, users.full_name, users.email, users.created_at
+            ORDER BY users.created_at DESC
+            LIMIT ? OFFSET ?
+            """,
+            params + [limit, offset]
+        ).fetchall()
+        
+    return jsonify({
+        "farmers": [dict(row) for row in farmers],
+        "total": total,
+        "page": page,
+        "pages": max(1, (total + limit - 1) // limit)
+    })
+
+@app.route("/api/admin/scans/<int:scan_id>", methods=["PUT", "DELETE"])
+def admin_manage_scan(scan_id):
+    if _administrator() is None:
+        return jsonify({"error": "Administrator access required."}), 403
+    
+    with _database_connection() as connection:
+        if request.method == "DELETE":
+            connection.execute("DELETE FROM scans WHERE id = ?", (scan_id,))
+            connection.commit()
+            return jsonify({"message": "Scan deleted successfully"})
+        elif request.method == "PUT":
+            data = request.json
+            label = data.get("label")
+            if not label:
+                return jsonify({"error": "Label is required"}), 400
+            connection.execute("UPDATE scans SET label = ? WHERE id = ?", (label, scan_id))
+            connection.commit()
+            return jsonify({"message": "Scan updated successfully"})
+
+@app.route("/api/admin/farmers/<int:user_id>", methods=["PUT", "DELETE"])
+def admin_manage_farmer(user_id):
+    if _administrator() is None:
+        return jsonify({"error": "Administrator access required."}), 403
+    
+    with _database_connection() as connection:
+        if request.method == "DELETE":
+            connection.execute("DELETE FROM scans WHERE user_id = ?", (user_id,))
+            connection.execute("DELETE FROM users WHERE id = ?", (user_id,))
+            connection.commit()
+            return jsonify({"message": "User deleted successfully"})
+        elif request.method == "PUT":
+            data = request.json
+            full_name = data.get("full_name")
+            if not full_name:
+                return jsonify({"error": "Full name is required"}), 400
+            connection.execute("UPDATE users SET full_name = ? WHERE id = ?", (full_name, user_id))
+            connection.commit()
+            return jsonify({"message": "User updated successfully"})
+
 
 @app.get("/api/admin/summary")
 def admin_summary():

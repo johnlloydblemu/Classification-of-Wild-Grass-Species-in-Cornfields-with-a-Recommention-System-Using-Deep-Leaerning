@@ -88,9 +88,9 @@ function formatAdminDate(value, dateOnly = false) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Unknown";
   const options = dateOnly
-    ? { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }
-    : { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" };
-  return new Intl.DateTimeFormat(undefined, options).format(date);
+    ? { month: "2-digit", day: "2-digit", year: "2-digit", timeZone: "UTC" }
+    : { month: "2-digit", day: "2-digit", year: "2-digit", hour: "numeric", minute: "2-digit", timeZone: "UTC" };
+  return new Intl.DateTimeFormat("en-US", options).format(date);
 }
 
 function makeCell(primary, secondary = "", className = "") {
@@ -256,7 +256,6 @@ function renderCharts(data) {
         });
       }
     }
-  }
 }
 
 async function renderRecentScans() {
@@ -272,13 +271,60 @@ async function renderRecentScans() {
   empty.hidden = rows.length !== 0;
 
   rows.forEach((row) => {
+    const actionCell = document.createElement("td");
+    actionCell.style.display = "flex";
+    actionCell.style.gap = "8px";
+    actionCell.style.justifyContent = "flex-start";
+    
+    const editBtn = document.createElement("button");
+    editBtn.className = "table-action-button";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = async () => {
+      const newLabel = prompt("Enter new label for scan:", row.label);
+      if (!newLabel || newLabel === row.label) return;
+      try {
+        const res = await fetch(`/api/admin/scans/${row.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ label: newLabel })
+        });
+        if (res.ok) {
+          setDashboardStatus("Scan updated.");
+          renderRecentScans();
+        } else throw new Error(await res.text());
+      } catch (e) {
+        alert("Error updating scan: " + e.message);
+      }
+    };
+    
+    const delBtn = document.createElement("button");
+    delBtn.className = "table-action-button";
+    delBtn.textContent = "Delete";
+    delBtn.style.color = "#d32f2f";
+    delBtn.style.borderColor = "#d32f2f";
+    delBtn.onclick = async () => {
+      if (!confirm(`Delete scan #${row.id}?`)) return;
+      try {
+        const res = await fetch(`/api/admin/scans/${row.id}`, { method: "DELETE" });
+        if (res.ok) {
+          setDashboardStatus("Scan deleted.");
+          renderRecentScans();
+        } else throw new Error(await res.text());
+      } catch (e) {
+        alert("Error deleting scan: " + e.message);
+      }
+    };
+    
+    actionCell.append(editBtn, delBtn);
+
     const tr = document.createElement("tr");
     tr.append(
       makeCell(`#${String(row.id).padStart(4, "0")}`),
       makeCell(row.farmer, row.farmer_email || "Guest scan"),
       makeCell(row.label, row.scientific_name, "detection-cell"),
       makeCell(`${Math.round(Number(row.confidence) * 100)}%`, "Model confidence", "confidence-cell"),
-      makeCell(formatAdminDate(row.created_at))
+      makeCell(formatAdminDate(row.created_at)),
+      actionCell
     );
     body.append(tr);
   });
@@ -324,13 +370,60 @@ async function renderScanRecords() {
   if (next) next.disabled = dashboardState.scanPage >= pages;
 
   rows.forEach((row) => {
+    const actionCell = document.createElement("td");
+    actionCell.style.display = "flex";
+    actionCell.style.gap = "8px";
+    actionCell.style.justifyContent = "flex-start";
+    
+    const editBtn = document.createElement("button");
+    editBtn.className = "table-action-button";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = async () => {
+      const newLabel = prompt("Enter new label for scan:", row.label);
+      if (!newLabel || newLabel === row.label) return;
+      try {
+        const res = await fetch(`/api/admin/scans/${row.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ label: newLabel })
+        });
+        if (res.ok) {
+          setDashboardStatus("Scan updated.");
+          renderScanRecords();
+        } else throw new Error(await res.text());
+      } catch (e) {
+        alert("Error updating scan: " + e.message);
+      }
+    };
+    
+    const delBtn = document.createElement("button");
+    delBtn.className = "table-action-button";
+    delBtn.textContent = "Delete";
+    delBtn.style.color = "#d32f2f";
+    delBtn.style.borderColor = "#d32f2f";
+    delBtn.onclick = async () => {
+      if (!confirm(`Delete scan #${row.id}?`)) return;
+      try {
+        const res = await fetch(`/api/admin/scans/${row.id}`, { method: "DELETE" });
+        if (res.ok) {
+          setDashboardStatus("Scan deleted.");
+          renderScanRecords();
+        } else throw new Error(await res.text());
+      } catch (e) {
+        alert("Error deleting scan: " + e.message);
+      }
+    };
+    
+    actionCell.append(editBtn, delBtn);
+
     const tr = document.createElement("tr");
     tr.append(
       makeCell(`#${String(row.id).padStart(4, "0")}`),
       makeCell(row.farmer, row.farmer_email || "Guest scan"),
       makeCell(row.label, row.scientific_name, "detection-cell"),
       makeCell(`${Math.round(Number(row.confidence))}%`, "Model confidence", "confidence-cell"),
-      makeCell(formatAdminDate(row.created_at, true))
+      makeCell(formatAdminDate(row.created_at, true)),
+      actionCell
     );
     body.append(tr);
   });
@@ -368,11 +461,7 @@ async function renderFarmers() {
 
   rows.forEach((row) => {
     const tr = document.createElement("tr");
-    const identityCell = makeCell(row.full_name, row.email, "farmer-identity-cell");
-    const mark = document.createElement("span");
-    mark.className = "farmer-table-mark";
-    mark.textContent = (row.full_name || "").trim().charAt(0).toUpperCase() || "F";
-    identityCell.prepend(mark);
+    const identityCell = makeCell(row.full_name, row.email);
 
     const statusCell = document.createElement("td");
     const status = document.createElement("span");
@@ -386,20 +475,53 @@ async function renderFarmers() {
     statusCell.append(status);
 
     const actionCell = document.createElement("td");
-    const viewScans = document.createElement("button");
-    viewScans.className = "table-action-button";
-    viewScans.type = "button";
-    viewScans.textContent = "View scans";
-    viewScans.addEventListener("click", () => {
-      scanSearch.value = row.email;
-      speciesFilter.value = "";
-      dashboardState.scanPage = 1;
-      renderScanRecords();
-      document.querySelector("#recent").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    actionCell.append(viewScans);
+    actionCell.style.display = "flex";
+    actionCell.style.gap = "8px";
+    actionCell.style.justifyContent = "flex-start";
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "table-action-button";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = async () => {
+      const newName = prompt("Enter new full name for user:", row.full_name);
+      if (!newName || newName === row.full_name) return;
+      try {
+        const res = await fetch(`/api/admin/farmers/${row.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ full_name: newName })
+        });
+        if (res.ok) {
+          setDashboardStatus("User updated.");
+          renderFarmers();
+        } else throw new Error(await res.text());
+      } catch (e) {
+        alert("Error updating user: " + e.message);
+      }
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.className = "table-action-button";
+    delBtn.textContent = "Delete";
+    delBtn.style.color = "#d32f2f";
+    delBtn.style.borderColor = "#d32f2f";
+    delBtn.onclick = async () => {
+      if (!confirm(`Delete user ${row.email} and all their scans?`)) return;
+      try {
+        const res = await fetch(`/api/admin/farmers/${row.id}`, { method: "DELETE" });
+        if (res.ok) {
+          setDashboardStatus("User deleted.");
+          renderFarmers();
+        } else throw new Error(await res.text());
+      } catch (e) {
+        alert("Error deleting user: " + e.message);
+      }
+    };
+
+    actionCell.append(editBtn, delBtn);
 
     tr.append(
+      makeCell(`#${String(row.id).padStart(4, "0")}`),
       identityCell,
       makeCell(formatAdminDate(row.created_at, true)),
       makeCell(String(row.scan_count), row.scan_count === 1 ? "saved scan" : "saved scans"),
@@ -411,6 +533,7 @@ async function renderFarmers() {
 }
 
 function setDashboardStatus(message) {
+  if (!adminStatus) return;
   adminStatus.textContent = message;
   window.setTimeout(() => {
     if (adminStatus.textContent === message) adminStatus.textContent = "";
