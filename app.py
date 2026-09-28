@@ -263,34 +263,39 @@ def account_page():
 
 @app.get("/admin")
 def admin_page():
-    if _administrator() is None:
+    admin_user = _administrator()
+    if admin_user is None:
         return redirect("/signin?role=admin&next=/admin")
-    return render_template("admin.html")
+    return render_template("admin.html", admin=_public_user(admin_user))
 
 
 @app.get("/admin/scans")
 def admin_scans_page():
-    if _administrator() is None:
+    admin_user = _administrator()
+    if admin_user is None:
         return redirect("/signin?role=admin&next=/admin/scans")
-    return render_template("admin_scans.html")
+    return render_template("admin_scans.html", admin=_public_user(admin_user))
 
 @app.get("/admin/users")
 def admin_users_page():
-    if _administrator() is None:
+    admin_user = _administrator()
+    if admin_user is None:
         return redirect("/signin?role=admin&next=/admin/users")
-    return render_template("admin_users.html")
+    return render_template("admin_users.html", admin=_public_user(admin_user))
 
 @app.get("/admin/models")
 def admin_models_page():
-    if _administrator() is None:
+    admin_user = _administrator()
+    if admin_user is None:
         return redirect("/signin?role=admin&next=/admin/models")
-    return render_template("admin_models.html")
+    return render_template("admin_models.html", admin=_public_user(admin_user))
 
 @app.get("/admin/profile")
 def admin_profile_page():
-    if _administrator() is None:
+    admin_user = _administrator()
+    if admin_user is None:
         return redirect("/signin?role=admin&next=/admin/profile")
-    return render_template("admin_profile.html")
+    return render_template("admin_profile.html", admin=_public_user(admin_user))
 
 
 @app.get("/api/auth/me")

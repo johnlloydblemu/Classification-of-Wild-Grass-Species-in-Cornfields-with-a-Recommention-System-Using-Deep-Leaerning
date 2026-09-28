@@ -39,7 +39,7 @@ function setAvatarDisplay(url, name) {
     if (image) {
       image.hidden = !url;
       if (url) {
-        image.src = url;
+        if (!image.src || !image.src.includes(url.split("?")[0])) image.src = url;
         image.style.display = 'block'; // Override any inline display:none from onerror
       } else {
         image.removeAttribute("src");

@@ -21,11 +21,16 @@
       <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
         <div class="sidebar-profile">
           <div class="admin-profile-photo-large">
-            <img id="admin-sidebar-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" onerror="this.style.display='none'">
-            <span id="admin-sidebar-mark-large" hidden>AD</span>
+            {% if admin.has_avatar %}
+              <img id="admin-sidebar-avatar" src="{{ admin.avatar_url }}" alt="Profile" onerror="this.style.display='none'">
+              <span id="admin-sidebar-mark-large" hidden>{{ admin.full_name[:2].upper() }}</span>
+            {% else %}
+              <img id="admin-sidebar-avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" onerror="this.style.display='none'" style="display:none;">
+              <span id="admin-sidebar-mark-large">{{ admin.full_name[:2].upper() }}</span>
+            {% endif %}
           </div>
-          <strong id="admin-sidebar-name">Administrator</strong>
-          <small id="admin-sidebar-email">admin@grassguard.local</small>
+          <strong id="admin-sidebar-name">{{ admin.full_name }}</strong>
+          <small id="admin-sidebar-email">{{ admin.email }}</small>
         </div>
 
         <nav aria-label="Admin sections" class="sidebar-nav">
@@ -64,7 +69,7 @@
         <header class="admin-topbar">
           <div class="topbar-left">
             <button class="sidebar-menu-button" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Toggle menu">☰</button>
-            <h1 class="topbar-greeting">Welcome <span id="admin-name-header">Administrator</span>!</h1>
+            <h1 class="topbar-greeting">Welcome <span id="admin-name-header">{{ admin.full_name.split()[0] }}</span>!</h1>
           </div>
           <div class="topbar-right">
             <div class="search-bar">
