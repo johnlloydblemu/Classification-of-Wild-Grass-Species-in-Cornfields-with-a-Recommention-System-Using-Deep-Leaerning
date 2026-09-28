@@ -14,12 +14,11 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, redirect, request, send_from_directory, session
+from flask import Flask, Response, jsonify, redirect, request, render_template, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
 BASE_DIR = Path(__file__).resolve().parent
-FRONTEND_DIR = BASE_DIR.parent / "frontend"
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_AVATAR_BYTES = 2 * 1024 * 1024
 DATABASE_PATH = Path(
@@ -36,7 +35,7 @@ TARGET_SPECIES = [
     ("Barnyard grass", "Echinochloa crus-galli"),
 ]
 
-app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
+app = Flask(__name__, static_url_path="")
 app.config.update(
     MAX_CONTENT_LENGTH=10 * 1024 * 1024,
     SECRET_KEY=os.environ.get("GRASSGUARD_SECRET_KEY", "local-prototype-change-me"),
@@ -243,30 +242,55 @@ def build_mock_response(image_width: int, image_height: int) -> dict:
 
 @app.get("/")
 def index():
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    return render_template("index.html")
 
 
 @app.get("/results")
 def results():
-    return send_from_directory(FRONTEND_DIR, "results.html")
+    return render_template("results.html")
 
 
 @app.get("/signin")
 @app.get("/signup")
 def auth_page():
-    return send_from_directory(FRONTEND_DIR, "auth.html")
+    return render_template("auth.html")
 
 
 @app.get("/account")
 def account_page():
-    return send_from_directory(FRONTEND_DIR, "account.html")
+    return render_template("account.html")
 
 
 @app.get("/admin")
 def admin_page():
     if _administrator() is None:
         return redirect("/signin?role=admin&next=/admin")
-    return send_from_directory(FRONTEND_DIR, "admin.html")
+    return render_template("admin.html")
+
+
+@app.get("/admin/scans")
+def admin_scans_page():
+    if _administrator() is None:
+        return redirect("/signin?role=admin&next=/admin/scans")
+    return render_template("admin_scans.html")
+
+@app.get("/admin/users")
+def admin_users_page():
+    if _administrator() is None:
+        return redirect("/signin?role=admin&next=/admin/users")
+    return render_template("admin_users.html")
+
+@app.get("/admin/models")
+def admin_models_page():
+    if _administrator() is None:
+        return redirect("/signin?role=admin&next=/admin/models")
+    return render_template("admin_models.html")
+
+@app.get("/admin/profile")
+def admin_profile_page():
+    if _administrator() is None:
+        return redirect("/signin?role=admin&next=/admin/profile")
+    return render_template("admin_profile.html")
 
 
 @app.get("/api/auth/me")
@@ -427,6 +451,22 @@ def user_scans():
         ).fetchall()
     return jsonify({"scans": [dict(row) for row in rows]})
 
+@app.get("/api/admin/scans")
+def admin_all_scans():
+    if _administrator() is None:
+        return jsonify({"error": "Administrator access required."}), 403
+
+    with _database_connection() as connection:
+        scans = connection.execute(
+            """
+            SELECT scans.id, scans.label, scans.scientific_name, scans.confidence,
+                   scans.created_at, COALESCE(users.full_name, 'Guest farmer') AS farmer,
+                   COALESCE(users.email, '') AS farmer_email
+            FROM scans LEFT JOIN users ON users.id = scans.user_id
+            ORDER BY scans.created_at DESC
+            """
+        ).fetchall()
+    return jsonify({"scans": [dict(row) for row in scans]})
 
 @app.get("/api/admin/summary")
 def admin_summary():
@@ -469,6 +509,15 @@ def admin_summary():
             ORDER BY users.created_at DESC
             """
         ).fetchall()
+        weekly_scans = connection.execute(
+            """
+            SELECT date(created_at) as day, COUNT(*) as count
+            FROM scans 
+            WHERE created_at >= date('now', '-6 days')
+            GROUP BY date(created_at)
+            ORDER BY date(created_at) ASC
+            """
+        ).fetchall()
 
     species_counts = {row["label"]: row["count"] for row in species_rows}
     species = [
@@ -492,6 +541,7 @@ def admin_summary():
             "species": species,
             "recent_scans": [dict(row) for row in scans],
             "farmers": [dict(row) for row in farmers],
+            "weekly_trend": [dict(row) for row in weekly_scans],
         }
     )
 

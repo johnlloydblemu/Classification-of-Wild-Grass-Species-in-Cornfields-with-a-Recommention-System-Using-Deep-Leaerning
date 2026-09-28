@@ -1,16 +1,15 @@
 const authForm = document.querySelector("#auth-form");
 const loginTab = document.querySelector("#login-tab");
 const signupTab = document.querySelector("#signup-tab");
+const switchModeBtn = document.querySelector("#switch-mode-btn");
+const switchPrompt = document.querySelector("#switch-prompt");
 const nameField = document.querySelector("#name-field");
 const confirmField = document.querySelector("#confirm-field");
 const fullNameInput = document.querySelector("#full-name");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const confirmInput = document.querySelector("#confirm-password");
-const passwordToggle = document.querySelector("#password-toggle");
 const authTitle = document.querySelector("#auth-title");
-const authLede = document.querySelector("#auth-lede");
-const authKicker = document.querySelector("#auth-kicker");
 const authSubmit = document.querySelector("#auth-submit");
 const authError = document.querySelector("#auth-error");
 const adminDemoNote = document.querySelector("#admin-demo-note");
@@ -33,28 +32,32 @@ function setMode(nextMode) {
   confirmInput.required = signingUp;
   passwordInput.autocomplete = signingUp ? "new-password" : "current-password";
 
-  loginTab.classList.toggle("is-active", !signingUp);
-  signupTab.classList.toggle("is-active", signingUp);
-  loginTab.setAttribute("aria-selected", String(!signingUp));
-  signupTab.setAttribute("aria-selected", String(signingUp));
+  if (loginTab && signupTab) {
+    loginTab.classList.toggle("is-active", !signingUp);
+    signupTab.classList.toggle("is-active", signingUp);
+    loginTab.setAttribute("aria-selected", String(!signingUp));
+    signupTab.setAttribute("aria-selected", String(signingUp));
+  }
+
+  if (switchModeBtn && switchPrompt) {
+    switchPrompt.textContent = signingUp ? "Already have an account?" : "Don't have an account?";
+    switchModeBtn.textContent = signingUp ? "Sign in" : "Sign up";
+  }
   authSubmit.querySelector("span").textContent = signingUp ? "Create farmer account" : "Sign in";
-  authTitle.textContent = signingUp ? "Create an account." : (adminEntry ? "Open the admin field desk." : "Welcome back.");
-  authLede.textContent = signingUp
-    ? "Sign up to use the GrassGuard prototype."
-    : (adminEntry ? "Use the local administrator account to view system activity." : "Sign in to the GrassGuard prototype.");
-  authKicker.textContent = adminEntry && !signingUp ? "Administrator access" : "Farmer access";
+  authTitle.textContent = signingUp ? "Sign up" : (adminEntry ? "Admin desk" : "Sign in");
   authError.hidden = true;
 }
 
-loginTab.addEventListener("click", () => setMode("login"));
-signupTab.addEventListener("click", () => setMode("signup"));
+if (switchModeBtn) {
+  switchModeBtn.addEventListener("click", () => {
+    setMode(mode === "signup" ? "login" : "signup");
+  });
+}
 
-passwordToggle.addEventListener("click", () => {
-  const showing = passwordInput.type === "text";
-  passwordInput.type = showing ? "password" : "text";
-  passwordToggle.textContent = showing ? "Show" : "Hide";
-  passwordToggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
-});
+if (loginTab && signupTab) {
+  loginTab.addEventListener("click", () => setMode("login"));
+  signupTab.addEventListener("click", () => setMode("signup"));
+}
 
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();

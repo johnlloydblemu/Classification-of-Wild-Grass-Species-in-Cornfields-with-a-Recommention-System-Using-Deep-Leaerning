@@ -1,0 +1,84 @@
+{% extends "admin_layout.html" %}
+
+{% block admin_content %}
+          <section class="admin-heading" id="overview">
+            <div class="admin-heading-copy">
+              <h1>Dashboard</h1>
+            </div>
+          </section>
+
+          <section class="admin-stats" aria-label="Summary statistics">
+            <article>
+              <span>Total Users</span>
+              <strong id="stat-users">—</strong>
+              <small>+14% Since last month</small>
+            </article>
+            <article>
+              <span>Total Scans</span>
+              <strong id="stat-scans">—</strong>
+              <small>+21% Since last month</small>
+            </article>
+            <article>
+              <span>Scans Today</span>
+              <strong id="stat-today">—</strong>
+              <small>+5% Since last month</small>
+            </article>
+            <article>
+              <span>Guest Scans</span>
+              <strong id="stat-guests">—</strong>
+              <small>+43% Since last month</small>
+            </article>
+          </section>
+
+          <div class="admin-charts-grid">
+            <aside class="admin-panel model-panel" id="species">
+              <h2 style="display: flex; align-items: center; gap: 8px;">
+                Detection Distribution
+              </h2>
+              <div class="chart-container" style="position: relative; height:240px; width:100%">
+                <canvas id="speciesChart"></canvas>
+              </div>
+              <div class="admin-empty" id="species-empty" hidden>No scans recorded yet.</div>
+            </aside>
+            
+            <aside class="admin-panel model-panel" id="scans-trend">
+              <h2 style="display: flex; align-items: center; gap: 8px;">
+                Weekly Scans
+              </h2>
+              <div class="chart-container" style="position: relative; height:240px; width:100%">
+                <canvas id="weeklyChart"></canvas>
+              </div>
+              <div class="admin-empty" id="trend-empty" hidden>No trend data available.</div>
+            </aside>
+            
+            <aside class="admin-panel model-panel" id="farmer-activity">
+              <h2 style="display: flex; align-items: center; gap: 8px;">
+                User Growth
+              </h2>
+              <div class="chart-container" style="position: relative; height:240px; width:100%">
+                <canvas id="userChart"></canvas>
+              </div>
+              <div class="admin-empty" id="farmer-empty" hidden>No farmer data available.</div>
+            </aside>
+          </div>
+          
+          <div class="admin-dashboard-grid" style="grid-template-columns: 1fr;">
+            <section class="admin-panel recent-panel" id="recent">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h2 style="margin:0; display: flex; align-items: center; gap: 8px;">
+                  Recent Scan Records
+                </h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Scan ID</th><th scope="col">Farmer</th><th scope="col">Detection</th><th scope="col">Confidence</th><th scope="col">Time</th></tr></thead>
+                  <tbody id="recent-table"></tbody>
+                </table>
+              </div>
+              <div class="admin-empty" id="recent-empty" hidden>No scan records found.</div>
+            </section>
+          </div>
+          
+          <p class="admin-error" id="admin-error" role="alert" hidden></p>
+          <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+{% endblock %}

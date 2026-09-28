@@ -1,0 +1,237 @@
+{% extends "main_layout.html" %}
+
+{% block description %}Upload or photograph wild grass in a cornfield and receive a prototype identification and recommendation.{% endblock %}
+
+{% block title %}Wild Grass Detection &amp; Recommendation System{% endblock %}
+
+{% block mobile_nav %}
+        <nav aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#target-weeds" class="is-active">Target weeds</a>
+        </nav>
+{% endblock %}
+
+{% block main_content %}
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Spot wild grass.<br><em>Protect your corn.</em></h1>
+          <p class="hero-lede">Take one clear photo to identify common grass weeds and receive practical, early
+            post-emergence guidance.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="start-scan-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Start a weed scan
+            </button>
+            <span class="field-note">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Works with your phone camera
+            </span>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame photo-frame">
+            <img src="/assets/hero-field-scan.webp" alt="Farmer photographing young wild grass between corn rows"
+              width="1536" height="1024">
+            <div class="scan-chip" aria-hidden="true">
+              <span class="scan-chip-icon">✓</span>
+              <span><strong>Field ready</strong><small>Early-stage weed screening</small></span>
+            </div>
+            <div class="mobile-sticky-actions">
+              <button class="button button-secondary" id="mobile-upload-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Upload
+              </button>
+              <button class="button button-primary" id="mobile-camera-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                Take a photo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="scan-modal" id="scan-modal" aria-labelledby="scan-title">
+      <div class="scan-card">
+        <button class="close-modal-btn" id="close-scan-btn" aria-label="Close modal">✕</button>
+        <div class="scan-heading">
+          <span class="step-number">01</span>
+          <div>
+            <p class="section-kicker">New field scan</p>
+            <h2 id="scan-title">Add a clear weed photo</h2>
+            <p>Center the grass, include its leaves and base, and use natural daylight.</p>
+          </div>
+          <span class="prototype-badge">Prototype</span>
+        </div>
+
+        <form id="upload-form" enctype="multipart/form-data" novalidate>
+          <input class="visually-hidden" id="camera-input" type="file" name="camera-image" accept="image/*"
+            capture="environment">
+          <input class="visually-hidden" id="file-input" type="file" name="image"
+            accept="image/jpeg,image/png,image/webp">
+
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-empty" id="upload-empty">
+              <div class="upload-icon" aria-hidden="true">
+                <span class="camera-lens"></span>
+                <span class="corn-stem"><i></i><b></b></span>
+              </div>
+              <div>
+                <h3>Photograph one patch of grass</h3>
+                <p>JPG, PNG, or WebP · Maximum 10 MB</p>
+              </div>
+              <div class="upload-actions">
+                <button class="button button-primary" id="camera-button" type="button">
+                  <span aria-hidden="true">●</span> Take a photo
+                </button>
+                <button class="button button-secondary" id="browse-button" type="button">
+                  <span aria-hidden="true">↑</span> <span class="mobile-text">Choose from phone</span><span
+                    class="desktop-text">Upload a photo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-panel" id="preview-panel" hidden>
+              <div class="preview-image-wrap">
+                <img id="image-preview" alt="Selected cornfield weed preview">
+                <span class="preview-ready">Ready to analyze</span>
+              </div>
+              <div class="preview-meta">
+                <div>
+                  <strong id="file-name">Selected image</strong>
+                  <span id="file-details"></span>
+                </div>
+                <button class="text-button" id="remove-button" type="button">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <div class="analyze-row">
+            <p><span aria-hidden="true">☼</span> Tip: avoid blurry photos and strong shadows.</p>
+            <button class="button button-analyze" id="analyze-button" type="submit" disabled>
+              <span class="button-label">Detect weeds</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="loading-state" id="loading-state" aria-live="polite" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <strong>Analyzing your field photo…</strong>
+          <span>Checking shape, leaves, and growth pattern</span>
+          <div class="loading-track"><i></i></div>
+        </div>
+      </div>
+      </div>
+    </dialog>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-intro">
+
+          <h2 id="how-title">From field photo to next step</h2>
+          <p>Built around a quick, three-step flow that stays easy to use outdoors.</p>
+        </div>
+        <ol class="steps-grid">
+          <li>
+            <span class="step-icon camera-step" aria-hidden="true">01</span>
+            <h3>Capture clearly</h3>
+            <p>Get close enough to show the whole grass plant without cutting off its leaves.</p>
+          </li>
+          <li>
+            <span class="step-icon scan-step" aria-hidden="true">02</span>
+            <h3>Review detection</h3>
+            <p>See the predicted weed, confidence score, and highlighted area in your photo.</p>
+          </li>
+          <li>
+            <span class="step-icon guide-step" aria-hidden="true">03</span>
+            <h3>Check guidance</h3>
+            <p>Use the recommendation as a starting point, then confirm the product label.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="weeds-section" id="target-weeds" aria-labelledby="weeds-title">
+      <div class="container">
+        <div class="section-intro weeds-intro">
+          <div>
+            <p class="section-kicker">Detection library</p>
+            <h2 id="weeds-title">Five target grass species</h2>
+          </div>
+          <p>The prototype is scoped to these weeds during early post-emergence. Reference photos are for orientation
+            only.</p>
+        </div>
+        <div class="weed-grid">
+          <article class="weed-card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Eleusine%20indica%20plant1%20%287120802953%29.jpg?width=480"
+              alt="Goosegrass plant" width="480" height="360" loading="lazy">
+            <span class="weed-index">01</span>
+            <div>
+              <h3>Goosegrass</h3>
+              <p><i>Eleusine indica</i></p>
+            </div>
+          </article>
+          <article class="weed-card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Imperata%20cylindrica%2021%20May%202024.jpg?width=480"
+              alt="Cogon grass plant" width="480" height="360" loading="lazy">
+            <span class="weed-index">02</span>
+            <div>
+              <h3>Cogon grass</h3>
+              <p><i>Imperata cylindrica</i></p>
+            </div>
+          </article>
+          <article class="weed-card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Rottbellia%20cochinchinensis%201.jpg?width=480"
+              alt="Itchgrass plant" width="480" height="360" loading="lazy">
+            <span class="weed-index">03</span>
+            <div>
+              <h3>Itchgrass</h3>
+              <p><i>Rottboellia cochinchinensis</i></p>
+            </div>
+          </article>
+          <article class="weed-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sorghum%20halepense%20sl22.jpg?width=480"
+              alt="Johnson grass plant" width="480" height="360" loading="lazy">
+            <span class="weed-index">04</span>
+            <div>
+              <h3>Johnson grass</h3>
+              <p><i>Sorghum halepense</i></p>
+            </div>
+          </article>
+          <article class="weed-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Echinochloa%20crus-galli.jpg?width=480"
+              alt="Barnyard grass plant" width="480" height="360" loading="lazy">
+            <span class="weed-index">05</span>
+            <div>
+              <h3>Barnyard grass</h3>
+              <p><i>Echinochloa crus-galli</i></p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="/js/app.js" defer></script>
+{% endblock %}

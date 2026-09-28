@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{% block theme_color %}#163f2d{% endblock %}">
+  <meta name="description" content="{% block description %}{% endblock %}">
+  <title>{% block title %}GrassGuard{% endblock %}</title>
+  <link rel="icon" href="/assets/field-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Roboto+Slab:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="GrassGuard home">
+        <img src="/assets/field-mark.svg" width="42" height="42" alt="">
+        <span>
+          <strong>GrassGuard</strong>
+          <small>Field detection assistant</small>
+        </span>
+      </a>
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header mobile-only">
+          <span class="drawer-title">Menu</span>
+          <button class="close-drawer-btn" id="close-drawer-btn" aria-label="Close menu">✕</button>
+        </div>
+        {% block mobile_nav %}{% endblock %}
+        <div class="header-access" id="header-access">
+          <a class="signup-access-link" id="nav-signup" href="/signup" data-signup-link>Sign up</a>
+          <a class="account-access-link" id="nav-signin" href="/signin" data-account-link>Sign in</a>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="user-profile" class="user-profile dropdown" hidden>
+          <button class="profile-dropdown-btn dropdown-toggle" id="profile-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <div class="user-initial">
+              <span id="user-initial-text"></span>
+              <img id="header-avatar-img" src="" alt="" hidden>
+            </div>
+            <span id="header-user-name" class="header-user-name"></span>
+          </button>
+          <div class="dropdown-menu" id="profile-dropdown-menu" role="menu" aria-labelledby="profile-dropdown-btn">
+            <div class="dropdown-header profile-details">
+              <div class="profile-avatar-large">
+                <span id="dropdown-initial"></span>
+                <img id="dropdown-avatar-img" src="" alt="" hidden>
+                <button class="edit-avatar-btn" type="button" aria-label="Edit avatar" title="Edit avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="profile-info">
+                <strong id="dropdown-name" class="dropdown-name"></strong>
+                <span id="dropdown-email" class="dropdown-email"></span>
+                <span id="dropdown-role" class="role-badge"></span>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="nav-signout" type="button" role="menuitem">Sign out</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {% block main_content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand footer-brand">
+        <img src="/assets/field-mark.svg" width="38" height="38" alt="">
+        <span><strong>GrassGuard</strong><small>Thesis prototype · Philippines</small></span>
+      </div>
+      <p>Detection and Classification of Wild Grass Species in Cornfields</p>
+      <span class="footer-disclaimer">Not a substitute for a registered product label or local agricultural
+        advice.</span>
+    </div>
+  </footer>
+
+  <script src="/js/session.js" defer></script>
+  {% block page_scripts %}{% endblock %}
+
+  <!-- History Modal -->
+  <div id="history-modal" class="history-modal-overlay">
+    <div class="history-modal" role="dialog" aria-labelledby="history-title" aria-modal="true">
+      <div class="history-modal-header">
+        <h2 id="history-title">Recent Scans</h2>
+        <button type="button" class="history-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="history-modal-body" id="history-list">
+        <p class="empty-state">Loading your scan history...</p>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="avatar-input" accept="image/jpeg, image/png, image/webp" class="visually-hidden">
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "admin_layout.html" %}
+
+{% block admin_content %}
+          <section class="admin-heading">
+            <div class="admin-heading-copy">
+              <h1>Model Configuration</h1>
+            </div>
+          </section>
+
+          <section class="admin-panel" style="margin-top: 24px;">
+            <form class="admin-profile-form" id="admin-model-form">
+              <h2 style="margin-bottom:16px;">Active Model</h2>
+              
+              <div class="settings-fields">
+                <div style="margin-bottom: 16px;">
+                  <div style="margin-bottom: 12px;">
+                    <span id="active-effnet-badge" style="background: var(--forest-950); color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                      <span id="active-effnet-text">Active: efficientnet_b0_grass.h5</span>
+                    </span>
+                  </div>
+                  <input type="file" id="effnet-upload" name="effnet_model" accept=".h5,.keras,.pt" onchange="if(this.files.length){ const b = document.getElementById('active-effnet-badge'); b.style.background = 'var(--accent)'; b.style.color = 'var(--forest-950)'; document.getElementById('active-effnet-text').textContent = 'Ready to save: ' + this.files[0].name; }" style="width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed #cbd5e1; background: #f8fafc; color: var(--forest-950); font-size: 0.95rem; font-family: 'Outfit', sans-serif; cursor: pointer;">
+                  <small style="display: block; color: #64748b; margin-top: 6px; font-size: 0.85rem;">Upload new classification weights (.h5, .keras, or .pt) to replace it.</small>
+                </div>
+                
+                <label>
+                  <span>Confidence Threshold</span>
+                  <input type="number" id="conf-threshold" name="conf_threshold" min="0.01" max="1.00" step="0.01" value="0.25" required>
+                </label>
+                
+                <label>
+                  <span>IoU (Intersection over Union) Threshold</span>
+                  <input type="number" id="iou-threshold" name="iou_threshold" min="0.01" max="1.00" step="0.01" value="0.45" required>
+                </label>
+              </div>
+              
+              <button class="settings-submit" type="button" style="margin-top: 24px;">Save configuration</button>
+            </form>
+          </section>
+          
+          <p class="admin-error" id="admin-error" role="alert" hidden></p>
+{% endblock %}

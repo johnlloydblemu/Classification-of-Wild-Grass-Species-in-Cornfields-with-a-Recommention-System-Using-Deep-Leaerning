@@ -339,3 +339,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// Scroll reveal animation for cards
+document.addEventListener('DOMContentLoaded', () => {
+  const stepCards = document.querySelectorAll('.steps-grid li');
+  
+  if (stepCards.length > 0 && 'IntersectionObserver' in window) {
+    stepCards.forEach((card, index) => {
+      // Stagger effect based on index
+      card.style.transitionDelay = `${index * 0.15}s`;
+      card.classList.add('reveal-on-scroll');
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Remove the transition delay after it's revealed so hover isn't delayed
+          setTimeout(() => {
+            entry.target.style.transitionDelay = '0s';
+          }, 800);
+          
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.1
+    });
+
+    stepCards.forEach(card => observer.observe(card));
+  }
+});
+

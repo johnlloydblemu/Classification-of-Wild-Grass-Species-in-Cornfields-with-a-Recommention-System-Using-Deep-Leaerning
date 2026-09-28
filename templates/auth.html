@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block description %}Optional farmer account access for GrassGuard.{% endblock %}
+{% block title %}Farmer Access · GrassGuard{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="/css/portal.css">
+{% endblock %}
+
+{% block body_class %}portal-page auth-page{% endblock %}
+
+{% block body %}
+    <a class="skip-link" href="#auth-main">Skip to account access</a>
+    <header class="portal-topbar">
+      <a class="brand" href="/" aria-label="GrassGuard home">
+        <img src="/assets/field-mark.svg" width="42" height="42" alt="">
+        <span><strong>GrassGuard</strong><small>Field detection assistant</small></span>
+      </a>
+      <a class="portal-back" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to field scan
+      </a>
+    </header>
+
+    <main id="auth-main" class="auth-shell">
+      <section class="auth-scene" aria-label="Farmer using GrassGuard in a cornfield">
+        <img src="/assets/hero-field-scan.webp" alt="Farmer photographing young wild grass between corn rows" width="1536" height="1024">
+      </section>
+
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <div class="auth-panel-inner">
+
+          <h1 id="auth-title">Welcome back.</h1>
+          <div class="admin-demo-note" id="admin-demo-note" hidden>
+            <span>Administrator entry</span>
+            <p>Use the administrator credentials configured for this local prototype. The default local credentials are documented in the project README.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account access mode">
+            <button id="login-tab" class="auth-tab is-active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="signup-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Sign up</button>
+          </div>
+
+          <form id="auth-form" class="auth-form" novalidate>
+            <div class="form-field floating-field" id="name-field" hidden>
+              <input id="full-name" name="full_name" type="text" autocomplete="name" maxlength="80" placeholder=" " aria-label="Full name">
+              <label for="full-name">Full name</label>
+            </div>
+            <div class="form-field floating-field">
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " aria-label="Email address" required>
+              <label for="email">Email address</label>
+            </div>
+            <div class="form-field floating-field">
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder=" " aria-label="Password" required>
+                <label for="password">Password</label>
+              </div>
+            </div>
+            <div class="form-field floating-field" id="confirm-field" hidden>
+              <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder=" " aria-label="Confirm password">
+              <label for="confirm-password">Confirm password</label>
+            </div>
+
+            <p class="auth-error" id="auth-error" role="alert" hidden></p>
+            <button class="button button-primary auth-submit" id="auth-submit" type="submit">
+              <span>Sign in</span>
+            </button>
+          </form>
+
+        </div>
+      </section>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/js/auth.js" defer></script>
+{% endblock %}

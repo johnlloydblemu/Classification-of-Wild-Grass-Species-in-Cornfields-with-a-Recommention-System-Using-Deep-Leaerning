@@ -1,6 +1,6 @@
 (function setupPortalSidebar() {
   const toggle = document.querySelector("[data-sidebar-toggle]");
-  const sidebar = document.querySelector(".portal-sidebar");
+  const sidebar = document.querySelector(".portal-sidebar, .admin-sidebar");
   const closeControls = document.querySelectorAll("[data-sidebar-close]");
   if (!toggle || !sidebar) return;
 
