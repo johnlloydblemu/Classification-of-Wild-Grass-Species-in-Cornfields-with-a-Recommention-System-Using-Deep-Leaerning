@@ -490,25 +490,6 @@ def admin_summary():
             FROM scans GROUP BY label ORDER BY count DESC, label ASC
             """
         ).fetchall()
-        scans = connection.execute(
-            """
-            SELECT scans.id, scans.label, scans.scientific_name, scans.confidence,
-                   scans.created_at, COALESCE(users.full_name, 'Guest farmer') AS farmer,
-                   COALESCE(users.email, '') AS farmer_email
-            FROM scans LEFT JOIN users ON users.id = scans.user_id
-            ORDER BY scans.created_at DESC LIMIT 250
-            """
-        ).fetchall()
-        farmers = connection.execute(
-            """
-            SELECT users.id, users.full_name, users.email, users.created_at,
-                   COUNT(scans.id) AS scan_count, MAX(scans.created_at) AS last_scan
-            FROM users LEFT JOIN scans ON scans.user_id = users.id
-            WHERE users.role = 'user'
-            GROUP BY users.id, users.full_name, users.email, users.created_at
-            ORDER BY users.created_at DESC
-            """
-        ).fetchall()
         weekly_scans = connection.execute(
             """
             SELECT date(created_at) as day, COUNT(*) as count
@@ -539,8 +520,6 @@ def admin_summary():
                 "guest_scans": guest_scans,
             },
             "species": species,
-            "recent_scans": [dict(row) for row in scans],
-            "farmers": [dict(row) for row in farmers],
             "weekly_trend": [dict(row) for row in weekly_scans],
         }
     )

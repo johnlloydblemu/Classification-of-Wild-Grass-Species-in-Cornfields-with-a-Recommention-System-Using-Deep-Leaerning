@@ -678,6 +678,7 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
 }
 
 /* Table Typography & Header Overrides */
+.scan-panel th,
 .recent-panel th,
 .farmer-panel th {
   font-size: 0.85rem !important;
@@ -689,10 +690,12 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
   border-bottom: none !important;
 }
 
+.scan-panel td,
 .recent-panel td,
 .farmer-panel td {
   font-size: 1rem !important;
   color: var(--forest-950) !important;
+  padding: 16px 12px !important;
 }
 
 .table-primary {
@@ -710,11 +713,13 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
 }
 
 /* Zebra Striping & Hover for Tables */
+.scan-panel tbody tr:nth-child(even),
 .recent-panel tbody tr:nth-child(even),
 .farmer-panel tbody tr:nth-child(even) {
   background-color: #f8fafc;
 }
 
+.scan-panel tbody tr:hover,
 .recent-panel tbody tr:hover,
 .farmer-panel tbody tr:hover {
   background-color: #eef6f0;
@@ -833,3 +838,53 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
     overflow-x: auto;
   }
 }
+
+/* User Accounts Table Overrides */
+.farmer-table-mark {
+  border-radius: 8px !important;
+  font-size: 1rem !important;
+  background-color: var(--accent) !important;
+  color: var(--forest-950) !important;
+  width: 32px !important;
+  height: 32px !important;
+  left: 12px !important;
+}
+
+.farmer-panel td:first-child {
+  padding-left: 56px !important;
+}
+
+.table-action-button {
+  border-radius: 6px !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  background-color: transparent !important;
+  color: var(--forest-800) !important;
+  border: 1.5px solid var(--forest-800) !important;
+  transition: all 0.2s ease;
+}
+
+.table-action-button:hover {
+  background-color: var(--forest-800) !important;
+  color: #ffffff !important;
+}
+
+
+.account-status-chip {
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  border-radius: 99px !important;
+  background-color: #e7f4e6 !important;
+  color: var(--forest-800) !important;
+  border: 1px solid #cce5ca !important;
+}
+
+
+.inactive-chip {
+  background-color: #f1f3f5 !important;
+  color: #6c757d !important;
+  border-color: #dee2e6 !important;
+}
+
