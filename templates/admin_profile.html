@@ -39,27 +39,43 @@
 
           <section class="admin-account-section" id="admin-account" aria-labelledby="admin-account-title" style="margin-top: 24px;">
             <div class="admin-panel">
-              <div class="admin-account-grid" style="display: grid; grid-template-columns: 1fr; gap: 48px;">
-                <form class="admin-profile-form" id="admin-profile-form" enctype="multipart/form-data">
-                  <h3 style="margin-bottom:16px; font-size:1.1rem; color:var(--forest-950);">Profile information</h3>
-                  <div class="settings-fields">
-                    <label><span>Full name</span><input id="admin-profile-name" name="full_name" type="text" minlength="2" maxlength="80" autocomplete="name" required></label>
-                    <label><span>Email address</span><input id="admin-profile-email" name="email" type="email" maxlength="160" autocomplete="email" required></label>
+              <div class="admin-account-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px;">
+                
+                <div class="settings-row" id="profile-row">
+                  <div class="settings-toggle-row">
+                    <h3 style="margin-bottom:0; font-size:1.1rem; color:var(--forest-950);">Profile information</h3>
+                    <svg class="settings-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </div>
-                  <button class="settings-submit" id="save-admin-profile" type="submit">Save profile changes</button>
-                  <p class="settings-message" id="profile-form-message" role="status" hidden></p>
-                </form>
+                  <div class="settings-content" id="profile-form-wrap">
+                    <form class="admin-profile-form" id="admin-profile-form" enctype="multipart/form-data">
+                      <div class="settings-fields">
+                        <label><span>Full name</span><input id="admin-profile-name" name="full_name" type="text" minlength="2" maxlength="80" autocomplete="name" required></label>
+                        <label><span>Email address</span><input id="admin-profile-email" name="email" type="email" maxlength="160" autocomplete="email" required></label>
+                      </div>
+                      <button class="settings-submit" id="save-admin-profile" type="submit">Save profile changes</button>
+                      <p class="settings-message" id="profile-form-message" role="status" hidden></p>
+                    </form>
+                  </div>
+                </div>
 
-                <form class="admin-password-form" id="admin-password-form">
-                  <h3 style="margin-bottom:16px; font-size:1.1rem; color:var(--forest-950);">Account security</h3>
-                  <div class="settings-fields">
-                    <label><span>Current password</span><input id="admin-current-password" type="password" autocomplete="current-password" required></label>
-                    <label><span>New password</span><input id="admin-new-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
-                    <label><span>Confirm new password</span><input id="admin-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                <div class="settings-row" id="security-row">
+                  <div class="settings-toggle-row">
+                    <h3 style="margin-bottom:0; font-size:1.1rem; color:var(--forest-950);">Account security</h3>
+                    <svg class="settings-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </div>
-                  <button class="settings-submit" id="save-admin-password" type="submit">Update password</button>
-                  <p class="settings-message" id="password-form-message" role="status" hidden></p>
-                </form>
+                  <div class="settings-content" id="password-form-wrap">
+                    <form class="admin-password-form" id="admin-password-form">
+                      <div class="settings-fields">
+                        <label><span>Current password</span><input id="admin-current-password" type="password" autocomplete="current-password" required></label>
+                        <label><span>New password</span><input id="admin-new-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                        <label><span>Confirm new password</span><input id="admin-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                      </div>
+                      <button class="settings-submit" id="save-admin-password" type="submit">Update password</button>
+                      <p class="settings-message" id="password-form-message" role="status" hidden></p>
+                    </form>
+                  </div>
+                </div>
+
               </div>
             </div>
           </section>

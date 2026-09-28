@@ -699,13 +699,9 @@ profileForm?.addEventListener("submit", (event) => {
     showSettingsMessage(message, "Profile changes saved.");
     setDashboardStatus("Admin profile updated.");
     
-    // Hide the form on success and restore the other row
-    const profileWrap = document.querySelector("#profile-form-wrap");
-    if (profileWrap) profileWrap.hidden = true;
-    const securityRow = document.querySelector("#security-row");
-    if (securityRow) securityRow.hidden = false;
-    const profileToggle = document.querySelector("#profile-row .settings-toggle-row");
-    if (profileToggle) profileToggle.classList.remove("is-open");
+    // Close the accordion on success
+    const profileRow = document.querySelector("#profile-row");
+    if (profileRow) profileRow.classList.remove("is-open");
     
     submit.disabled = false;
     submit.textContent = "Save changes";
@@ -742,12 +738,8 @@ passwordForm?.addEventListener("submit", async (event) => {
     showSettingsMessage(message, "Password updated successfully.");
     setDashboardStatus("Admin password updated.");
     
-    // Hide the form on success and restore the other row
-    const passwordWrap = document.querySelector("#password-form-wrap");
-    if (passwordWrap) passwordWrap.hidden = true;
-    const profileRow = document.querySelector("#profile-row");
-    if (profileRow) profileRow.hidden = false;
-    const passwordToggle = document.querySelector("#security-row .settings-toggle-row");
+    // Close the accordion on success
+    const passwordToggle = document.querySelector("#security-row");
     if (passwordToggle) passwordToggle.classList.remove("is-open");
   } catch (error) {
     showSettingsMessage(message, error.message || "Password update failed.", true);
@@ -755,6 +747,17 @@ passwordForm?.addEventListener("submit", async (event) => {
     submit.disabled = false;
     submit.textContent = "Update password";
   }
+});
+
+// Settings Accordions
+document.querySelectorAll(".settings-toggle-row").forEach(row => {
+  row.addEventListener("click", () => {
+    // Optional: Close others
+    // document.querySelectorAll(".settings-row").forEach(r => {
+    //   if(r !== row.closest(".settings-row")) r.classList.remove("is-open");
+    // });
+    row.closest(".settings-row").classList.toggle("is-open");
+  });
 });
 
 document.querySelectorAll("[data-admin-logout]").forEach((button) => {
@@ -766,9 +769,5 @@ document.querySelectorAll("[data-admin-logout]").forEach((button) => {
     window.location.assign("/");
   });
 });
-
-// Sidebar IntersectionObserver removed since we are using dedicated pages
-
-// Sidebar click listener removed since navigation is handled by page loads
 
 loadDashboard();

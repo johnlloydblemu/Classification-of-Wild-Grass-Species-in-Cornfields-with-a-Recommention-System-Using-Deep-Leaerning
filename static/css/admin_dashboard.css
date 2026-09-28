@@ -275,11 +275,11 @@ body.admin-page {
   margin-bottom: 40px;
 }
 .admin-heading h1 {
-  font-size: 3.2rem;
+  font-size: 2rem;
   margin-bottom: 6px;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--forest-950);
-  letter-spacing: -1.5px;
+  letter-spacing: -0.5px;
 }
 .admin-heading p {
   color: var(--text-muted);
@@ -417,26 +417,74 @@ td {
 th:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
 th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
 
+/* Settings Accordions */
+.settings-row {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.settings-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  cursor: pointer;
+  background: #fbfbfb;
+  transition: background 0.2s;
+}
+.settings-toggle-row:hover {
+  background: #eaf4eb;
+}
+.settings-chevron {
+  color: var(--forest-800);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.settings-row.is-open .settings-chevron {
+  transform: rotate(180deg);
+}
+.settings-content {
+  padding: 0 20px 20px;
+  border-top: 1px solid #e0e0e0;
+  display: none;
+}
+.settings-row.is-open .settings-content {
+  display: block;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Forms */
+.settings-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
 .settings-fields label {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 6px;
+  margin-bottom: 0;
 }
 .settings-fields label > span {
   color: var(--forest-950) !important;
   font-weight: 600 !important;
-  font-size: 1.05rem !important; /* Overrides the tiny portal.css font size */
+  font-size: 0.95rem !important; 
 }
 .settings-fields input {
-  padding: 16px 20px;
-  border-radius: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
   border: 1px solid #e0e0e0;
   background: #ffffff;
   color: var(--forest-950);
-  font-size: 1.15rem !important; /* Forces a much larger, readable text size */
+  font-size: 1rem !important;
   font-family: 'Outfit', sans-serif;
+  min-height: auto !important;
 }
 .settings-fields input:focus {
   outline: none;
@@ -448,9 +496,9 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
   color: var(--forest-950);
   font-weight: 800;
   font-family: 'Outfit', sans-serif;
-  font-size: 1rem;
-  padding: 16px 32px;
-  border-radius: 12px;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: 8px;
   border: none;
   cursor: pointer;
   width: 100%;
@@ -636,24 +684,6 @@ th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px;
 }
 
 /* Profile Settings Toggles */
-.settings-toggle-row {
-  cursor: pointer;
-  padding: 8px 12px;
-  margin: -8px -12px; /* Pulls outwards so the background goes slightly wider than the text */
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.settings-toggle-row:hover,
-.settings-toggle-row.is-open {
-  background: #eef6f0;
-}
-.settings-toggle-row:hover h3,
-.settings-toggle-row.is-open h3 {
-  transform: translateX(6px);
-}
 
 .settings-submit {
   display: inline-flex;
