@@ -819,4 +819,21 @@ document.querySelectorAll('.toggle-password').forEach(button => {
   });
 });
 
+// Scroll Reveal Animation Observer
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.revealDelay || 0;
+      setTimeout(() => {
+        entry.target.classList.add('is-visible');
+      }, Number(delay));
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('[data-reveal]').forEach(el => {
+  revealObserver.observe(el);
+});
+
 loadDashboard();

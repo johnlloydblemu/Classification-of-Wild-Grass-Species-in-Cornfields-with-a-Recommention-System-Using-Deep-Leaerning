@@ -1,13 +1,13 @@
 {% extends "admin_layout.html" %}
 
 {% block admin_content %}
-          <section class="admin-heading" id="overview">
+          <section class="admin-heading" id="overview" data-reveal>
             <div class="admin-heading-copy">
               <h1>Dashboard</h1>
             </div>
           </section>
 
-          <section class="admin-stats" aria-label="Summary statistics">
+          <section class="admin-stats" aria-label="Summary statistics" data-reveal data-reveal-delay="100">
             <article>
               <span>Total Users</span>
               <strong id="stat-users">—</strong>
@@ -31,7 +31,7 @@
           </section>
 
           <div class="admin-charts-grid">
-            <aside class="admin-panel model-panel" id="species">
+            <aside class="admin-panel model-panel" id="species" data-reveal data-reveal-delay="200">
               <h2 style="display: flex; align-items: center; gap: 8px;">
                 Detection Distribution
               </h2>
@@ -41,7 +41,7 @@
               <div class="admin-empty" id="species-empty" hidden>No scans recorded yet.</div>
             </aside>
             
-            <aside class="admin-panel model-panel" id="scans-trend">
+            <aside class="admin-panel model-panel" id="scans-trend" data-reveal data-reveal-delay="300">
               <h2 style="display: flex; align-items: center; gap: 8px;">
                 Weekly Scans
               </h2>
@@ -51,7 +51,7 @@
               <div class="admin-empty" id="trend-empty" hidden>No trend data available.</div>
             </aside>
             
-            <aside class="admin-panel model-panel" id="farmer-activity">
+            <aside class="admin-panel model-panel" id="farmer-activity" data-reveal data-reveal-delay="400">
               <h2 style="display: flex; align-items: center; gap: 8px;">
                 Active Users
               </h2>
@@ -63,7 +63,7 @@
           </div>
           
           <div class="admin-dashboard-grid" style="grid-template-columns: 1fr;">
-            <section class="admin-panel recent-panel" id="recent">
+            <section class="admin-panel recent-panel" id="recent" data-reveal data-reveal-delay="500">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                 <h2 style="margin:0; display: flex; align-items: center; gap: 8px;">
                   Recent Scan Records
