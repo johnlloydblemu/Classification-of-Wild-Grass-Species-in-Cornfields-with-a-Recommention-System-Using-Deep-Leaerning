@@ -297,6 +297,10 @@ nav a:hover {
   overflow: hidden;
   padding: 76px 0 60px;
   position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
 }
 
 .hero::after {
@@ -608,7 +612,7 @@ nav a:hover {
   display: grid;
   gap: 12px;
   grid-template-columns: auto 1fr;
-  padding-bottom: 24px;
+  padding-bottom: 16px;
 }
 
 .scan-heading .prototype-badge {
@@ -673,8 +677,8 @@ nav a:hover {
   background: var(--cream-100);
   border: 2px dashed rgba(76, 124, 80, 0.34);
   border-radius: var(--radius-md);
-  min-height: 350px;
-  padding: 22px;
+  min-height: 220px;
+  padding: 16px;
   transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -694,7 +698,7 @@ nav a:hover {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 302px;
+  min-height: 180px;
   text-align: center;
 }
 
@@ -2056,16 +2060,16 @@ nav a:hover {
   }
 
   .upload-zone {
-    min-height: 390px;
-    padding: 30px;
+    min-height: 250px;
+    padding: 24px;
   }
 
   .upload-empty {
-    min-height: 326px;
+    min-height: 190px;
   }
 
   .preview-image-wrap {
-    min-height: 420px;
+    min-height: 250px;
   }
 
   .analyze-row {
@@ -2147,11 +2151,11 @@ nav a:hover {
   }
 
   .scan-card {
-    padding: 40px;
+    padding: 28px;
   }
 
   .upload-zone {
-    padding: 38px;
+    padding: 28px;
   }
 
   .results-main {
@@ -2698,5 +2702,164 @@ nav a:hover {
 
   .detection-summary {
     position: static !important;
+  }
+}
+
+/* In-Modal Results Panel - Compact Layout */
+.modal-results {
+  animation: fadeIn 0.4s ease forwards;
+  padding-top: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-results-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .modal-results-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: flex-start;
+  }
+}
+
+.modal-canvas-compact {
+  background: var(--forest-950);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  max-height: 400px;
+}
+
+#modal-result-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: 400px;
+}
+
+.modal-results-actions {
+  margin-top: 16px;
+}
+
+/* Compact details side */
+.modal-detection-summary {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.modal-recommendation {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.compact-list {
+  gap: 8px;
+}
+
+.compact-list .detection-card {
+  padding: 12px;
+}
+
+.compact-heading {
+  padding: 16px;
+}
+
+.compact-grid article {
+  padding: 14px 16px;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+  min-width: 300px;
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--leaf-100);
+  color: var(--leaf-600);
+  flex-shrink: 0;
+}
+
+.toast-content {
+  flex-grow: 1;
+}
+
+.toast-title {
+  font-weight: 700;
+  color: var(--forest-950);
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.toast-message {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 560px) {
+  .toast-container {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    align-items: center;
+  }
+  
+  .toast {
+    width: 100%;
+    transform: translateY(120%);
+  }
+  
+  .toast.show {
+    transform: translateY(0);
   }
 }
