@@ -2,6 +2,19 @@
 .uv-cache/
 __pycache__/
 *.py[cod]
-backend/data/*.db
-backend/data/*.db-*
+
+# Database
+data/*.db
+data/*.db-*
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Scratch and test files
+scratch*.py
+patch*.py
+*_raw.txt
+recover.py
+fix_placeholder.py
+q

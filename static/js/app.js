@@ -180,6 +180,10 @@ function selectFile(file) {
   uploadEmpty.hidden = true;
   previewPanel.hidden = false;
   uploadZone.classList.add("has-preview");
+  
+  if (scanModal && !scanModal.open) {
+    scanModal.showModal();
+  }
 }
 
 cameraButton.addEventListener("click", () => cameraInput.click());
